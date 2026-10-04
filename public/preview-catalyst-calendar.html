@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Workspace — Refined Header</title>
+<style>
+:root{--ink:#18352c;--muted:#71827b;--green:#286a50;--green-2:#34785c;--pale:#e2ebe6;--line:#dce5e0;--bg:#f5f8f6;--white:#fff;--red:#d95567;--amber:#b77a20;--shadow:0 10px 28px rgba(32,64,51,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1440px;margin:auto;padding:24px 32px 52px}
+.topbar{height:62px;min-height:62px;background:#fff;border:1px solid #e0e9e4;border-radius:15px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 7px 22px rgba(34,67,52,.055)}
+.brand{display:flex;align-items:center;gap:9px;color:#214a37;font-size:17px;letter-spacing:-.55px}
+.brand b{width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:#e9f3ed;border-radius:9px;color:#286a50;font-size:0;vertical-align:0;margin:0}
+.brand b:before{content:"";width:15px;height:15px;background:linear-gradient(to right,#34785c 0 3px,transparent 3px 5px,#34785c 5px 8px,transparent 8px 10px,#34785c 10px 13px,transparent 13px);clip-path:polygon(0 55%,22% 55%,22% 20%,43% 20%,43% 0,64% 0,64% 37%,85% 37%,85% 12%,100% 12%,100% 100%,0 100%)}
+.actions{display:flex;align-items:center;gap:8px;color:#3d554a;font-size:11px}
+.actions button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
+.actions .theme-btn{width:34px;height:34px;padding:0;border:1px solid #e5ece8;background:#f7faf8;color:#476357;font-size:15px}
+.actions .refresh-btn{display:flex;align-items:center;gap:7px;border-color:#dce7e1;background:#fff;color:#355b48;font-weight:700}
+.actions .download-btn{display:flex;align-items:center;gap:6px;border-color:#286a50;background:#286a50;color:#fff;font-weight:700}
+.refresh-icon{font-size:15px;line-height:1}
+.user-profile{display:flex;align-items:center;gap:8px;padding:0 9px 0 4px}
+.avatar{width:30px;height:30px;border-radius:50%;background:#e8f2ec;color:#286a50;border:1px solid #d6e5dc;display:grid;place-items:center;font-weight:700;font-size:11px}
+.user-meta{display:flex;flex-direction:column;line-height:1.25;max-width:150px}
+.user{font-size:10px;font-weight:750;color:#2c4639;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-role{font-size:8px;color:#849189;margin-top:3px}
+.actions .logout{border-color:#e3eae6;background:#f8faf9;color:#64756c;font-size:10px;padding:8px 12px}
+
+.heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:32px 0 18px}.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800;color:var(--green);text-transform:uppercase}.heading h1{font-size:23px;line-height:1.15;letter-spacing:-.6px;margin:5px 0 0}
+.toolbar{display:flex;gap:9px;align-items:center}.search{width:180px;color:#93a099;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:24px;padding:9px 16px;outline:none}.select{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:24px;padding:9px 16px;cursor:pointer}
+.trade{display:flex;align-items:center;gap:6px;margin:20px 0 16px;color:var(--muted);font-size:12px}.pill{border:0;background:#dfe8e3;color:var(--green);font-weight:700;padding:8px 16px;border-radius:24px;cursor:pointer}.pill.active{background:var(--green);color:#fff}
+
+.split-news{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(250px,.85fr);gap:14px;margin:0 0 20px}
+.cal-card,.fj-card{background:#fff;border:1px solid #dce7e1;border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.cal-head,.fj-head{padding:15px 17px 12px;border-bottom:1px solid #e8efeb}
+.cal-title{font-size:15px;margin:3px 0 0;letter-spacing:-.3px}.cal-sub{font-size:9px;color:var(--muted);margin-top:3px}
+.cal-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 15px;background:#fafcfb;border-bottom:1px solid #e8efeb}
+.cal-days{display:flex;gap:5px}.cal-days button{font-size:9px;border:1px solid #e2eae5;background:#fff;color:#718078;padding:6px 9px;border-radius:7px;cursor:pointer}
+.cal-days button.active{color:#2d674d;background:#eaf3ed;border-color:#d4e4d9;font-weight:800}
+.cal-zone{font-size:9px;color:#7b8981;white-space:nowrap}
+.cal-table-wrap{overflow-x:auto}.cal-table{width:100%;border-collapse:collapse;min-width:620px}
+.cal-table th{font-size:8px;letter-spacing:.5px;color:#829087;background:#f6f8f7;text-transform:uppercase;text-align:left;padding:8px 10px;border-bottom:1px solid #e8efeb}
+.cal-table td{font-size:9px;padding:10px;border-bottom:1px solid #edf1ee;vertical-align:middle}
+.cal-table tr:last-child td{border-bottom:0}
+.cal-t{font-variant-numeric:tabular-nums;color:#687970;white-space:nowrap}
+.cal-ccy{font-weight:850;color:#314b3e}
+.cal-name{font-weight:750;color:#30473c;min-width:155px}.cal-name small{display:block;font-weight:450;color:#8b9891;font-size:8px;margin-top:3px}
+.impact-pill{display:inline-block;border-radius:6px;padding:4px 7px;font-size:8px;font-weight:850;letter-spacing:.2px}
+.impact-pill.high{color:#b84858;background:#fff0f1}
+.impact-pill.med{color:#9a6d1b;background:#fff5e5}
+.impact-pill.low{color:#718078;background:#eff4f0}
+.cal-n{color:#7e8c84}
+.fj-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fj-head h3{font-size:13px;margin:0}.fj-tag{font-size:8px;font-weight:800;color:#36704f;background:#edf5ef;padding:5px 7px;border-radius:8px;white-space:nowrap}
+.fj-feature{padding:15px 16px;border-bottom:1px solid #e8efeb}
+.fj-meta{font-size:8px;color:#829087;display:flex;justify-content:space-between;gap:6px}
+.fj-type{font-weight:850;color:#347451;letter-spacing:.4px}
+.fj-feature h4{font-size:13px;line-height:1.4;margin:9px 0 6px;color:#243c31}
+.fj-feature p{font-size:9px;color:#72827a;line-height:1.5;margin:0}
+.fj-assets{display:flex;gap:5px;margin-top:10px}.fj-assets span{background:#f1f5f2;color:#63786b;padding:4px 6px;border-radius:6px;font-size:8px;font-weight:750}
+.fj-more{padding:0 15px}
+.fj-item{padding:10px 0;border-bottom:1px solid #edf1ee}
+.fj-item:last-child{border-bottom:0}
+.fj-item small{font-size:8px;color:#85928a}.fj-item p{font-size:9px;font-weight:700;line-height:1.4;color:#3c5146;margin:4px 0 0}
+.fj-foot{padding:9px 15px;background:#fafcfb;border-top:1px solid #e8efeb;display:flex;justify-content:space-between;align-items:center;font-size:8px;color:#839087}
+.fj-foot a{font-size:9px;font-weight:750;color:#347451;text-decoration:none}
+
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.market{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:white;box-shadow:var(--shadow)}.market-head{background:#d9e3dd;display:flex;align-items:center;justify-content:space-between;padding:12px 15px;font-weight:700}.badge{font-size:9px;color:var(--red);font-weight:800;background:#fff0f2;border-radius:4px;padding:2px 5px;margin-left:5px}.count{font-size:10px;background:#f5f8f6;border-radius:14px;padding:3px 8px;color:#66786f}.tablehead{display:flex;justify-content:space-between;padding:9px 14px;background:#f3f7f4;color:#7b8d84;font-size:9px;letter-spacing:.6px;border-bottom:1px solid var(--line)}
+.row{padding:9px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;min-height:49px}.row:last-child{border-bottom:0}.pair{font-weight:750;font-size:11px}.sub{font-size:9px;color:var(--muted)}.val{text-align:right;font-size:10px;font-weight:750;color:#087c60}.bear{color:var(--red)}.direction{display:block;font-size:9px;font-weight:600}
+.note{font-size:10px;color:#7d8b84;margin:15px 0 20px}
+
+.analysis{background:white;border:1px solid #b8d5c5;border-radius:16px;padding:23px;box-shadow:var(--shadow)}.analysis-top{display:flex;justify-content:space-between;align-items:center}.analysis h2{font-size:25px;font-weight:500;margin:4px 0}.analysis p{color:var(--muted);font-size:10px;margin:2px 0}.status{text-align:right;color:var(--red);font-weight:800;font-size:15px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.mini{border:1px solid var(--line);border-radius:10px;padding:13px;font-size:11px;font-weight:700}.mini span{float:right;color:var(--red)}.demo{font-size:9px;color:#87958e;margin-top:16px}
+
+/* Mobile responsive rules */
+html,body{max-width:100%;overflow-x:hidden}
+.wrap,.split-news,.cal-card,.fj-card,.fj-feature,.fj-more,.user-meta{min-width:0}
+.heading h1,.cal-sub,.cal-name,.fj-feature h4,.fj-feature p,.fj-item p,.fj-meta{overflow-wrap:anywhere;word-break:normal}
+.cal-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:920px){.split-news{grid-template-columns:1fr}.fj-card{display:grid;grid-template-columns:1fr 1fr}.fj-head,.fj-foot{grid-column:1/-1}.fj-feature{border-right:1px solid #e8efeb;border-bottom:0}}
+@media(max-width:620px){
+  .wrap{width:100%;max-width:100%;padding:12px 10px 32px}
+  .topbar{height:54px;min-height:54px;padding:0 11px;border-radius:13px}.brand{font-size:15px}.brand b{width:27px;height:27px}.actions{gap:5px}.actions .theme-btn{width:30px;height:30px}.actions .refresh-btn{padding:7px 9px}.user-meta,.logout{display:none}.user-profile{padding:0 2px}.avatar{width:28px;height:28px}
+  .heading{align-items:flex-start;flex-direction:column;gap:12px;margin:22px 0 14px}
+  .heading h1{font-size:20px}
+  .toolbar{width:100%;flex-wrap:wrap}
+  .search{min-width:0;flex:1}
+  .split-news{width:100%;grid-template-columns:minmax(0,1fr);gap:10px}
+  .cal-card,.fj-card{width:100%;min-width:0}
+  .cal-head,.fj-head{padding-left:12px;padding-right:12px}
+  .cal-controls{padding-left:10px;padding-right:10px;align-items:flex-start;flex-direction:column}
+  .cal-days{max-width:100%;flex-wrap:wrap}
+  .cal-table{min-width:620px}
+  .fj-card{display:block}
+  .fj-feature{padding:12px;border-right:0;border-bottom:1px solid #e8efeb}
+  .fj-more{padding:0 12px}
+  .fj-foot{padding:9px 12px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><b aria-hidden="true"></b><span>strength.</span></div>
+    <div class="actions">
+      <button class="theme-btn" aria-label="Tema" onclick="alert('Tema aktif')">◐</button>
+      <button class="refresh-btn"><span class="refresh-icon">↻</span> Refresh</button>
+      <button class="download-btn" onclick="downloadCurrentHTML()"><span>⬇ Unduh HTML</span></button>
+      <div class="user-profile"><span class="avatar">W</span><span class="user-meta"><span class="user">Wildan Muhammad</span><span class="user-role">Market Workspace</span></span></div>
+      <button class="logout">Logout</button>
+    </div>
+  </header>
+  <section class="heading">
+    <div><div class="eyebrow">Market Workspace</div><h1>Semua pasar. Satu pandangan.</h1></div>
+    <div class="toolbar"><input class="search" placeholder="Cari pair di semua pasar"><button class="select">Semua arah　⌄</button></div>
+  </section>
+  <div class="trade"><span style="margin-right:8px">Trading style</span><button class="pill active">Scalping</button><button class="pill active">Intraday</button><button class="pill active">Swing</button></div>
+  <section class="split-news" aria-label="Kalender ekonomi dan berita">
+    <article class="cal-card">
+      <header class="cal-head"><div class="eyebrow">Economic Calendar</div><h2 class="cal-title">Agenda Ekonomi</h2><div class="cal-sub">Jadwal rilis data dan pernyataan yang berpotensi menggerakkan pasar.</div></header>
+      <div class="cal-controls"><div class="cal-days"><button class="active">Hari ini</button><button>Besok</button><button>Minggu ini</button></div><span class="cal-zone">Zona waktu: WIB (UTC+7)</span></div>
+      <div class="cal-table-wrap"><table class="cal-table"><thead><tr><th>Waktu</th><th>Dampak</th><th>Mata uang</th><th>Event</th><th>Aktual</th><th>Perkiraan</th><th>Sebelumnya</th></tr></thead><tbody>
+        <tr><td colspan="7" style="padding: 0;">
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 36px 16px; text-align: center; color: var(--muted);">
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+            <div style="font-weight: 700; font-size: 12px; color: var(--ink); margin-bottom: 4px;">Belum ada agenda ekonomi terjadwal</div>
+            <div style="font-size: 10px; color: var(--muted); max-width: 340px; line-height: 1.5;">Data kalender ekonomi real-time belum aktif untuk periode hari ini.</div>
+          </div>
+        </td></tr>
+      </tbody></table></div>
+      <div class="fj-foot"><span>Data kalender rilis pasar</span><span>— = data belum tersedia</span></div>
+    </article>
+    <aside class="fj-card" aria-label="Berita terbaru">
+      <header class="fj-head"><h3>Berita Terbaru</h3><span class="fj-tag">Pasar</span></header>
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 36px 16px; text-align: center; color: var(--muted);">
+        <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m4 13a2 2 0 0 1-2-2V7m2 13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+        </div>
+        <div style="font-weight: 700; font-size: 12px; color: var(--ink); margin-bottom: 4px;">Belum ada pembaruan berita aktif</div>
+        <p style="font-size: 10px; color: var(--muted); max-width: 250px; line-height: 1.5; margin: 0 auto;">Aliran berita dan pernyataan pasar real-time belum terhubung. Pembaruan akan tampil otomatis saat data diterima.</p>
+      </div>
+      <div class="fj-foot"><span>Aliran berita pasar</span><span>Status: Menunggu feed</span></div>
+    </aside>
+  </section>
+  <section class="grid" aria-label="Ringkasan pasar">
+    <article class="market"><div class="market-head">Indeks <span class="badge">TUTUP</span><span class="count">5 pair</span></div><div class="tablehead"><span>PAIR / INSTRUMEN</span><span>SKOR GABUNGAN</span></div>
+      <div class="row"><div><div class="pair">GER40</div><div class="sub">DAX 40 Germany</div></div><div class="val">+0,12%<span class="direction">▲ Bullish</span></div></div>
+      <div class="row"><div><div class="pair">US2000</div><div class="sub">Russell 2000 Small-Cap</div></div><div class="val bear">−0,11%<span class="direction">▼ Bearish</span></div></div>
+      <div class="row"><div><div class="pair">NAS100</div><div class="sub">Nasdaq 100 Index</div></div><div class="val bear">−0,10%<span class="direction">▼ Bearish</span></div></div>
+      <div class="row"><div><div class="pair">US500</div><div class="sub">S&amp;P 500 Index</div></div><div class="val bear">−0,07%<span class="direction">▼ Bearish</span></div></div></article>
+    <article class="market"><div class="market-head">Komoditas <span class="badge">TUTUP</span><span class="count">5 pair</span></div><div class="tablehead"><span>PAIR / INSTRUMEN</span><span>SKOR GABUNGAN</span></div>
+      <div class="row"><div><div class="pair">USOIL</div><div class="sub">WTI Crude Oil</div></div><div class="val">+0,36%<span class="direction">▲ Bullish</span></div></div>
+      <div class="row"><div><div class="pair">XAG/USD</div><div class="sub">Silver Spot</div></div><div class="val bear">−0,29%<span class="direction">▼ Bearish</span></div></div>
+      <div class="row"><div><div class="pair">XAU/USD</div><div class="sub">Gold Spot</div></div><div class="val bear">−0,26%<span class="direction">▼ Bearish</span></div></div>
+      <div class="row"><div><div class="pair">COPPER</div><div class="sub">High Grade Copper</div></div><div class="val">+0,03%<span class="direction">▲ Bullish</span></div></div></article>
+    <article class="market"><div class="market-head">Forex <span class="badge">TUTUP</span><span class="count">28 pair</span></div><div class="tablehead"><span>PAIR / INSTRUMEN</span><span>SKOR GABUNGAN</span></div>
+      <div class="row"><div><div class="pair">USD/JPY</div><div class="sub">US Dollar / Yen</div></div><div class="val">+6,12%<span class="direction">▲ Bullish</span></div></div>
+      <div class="row"><div><div class="pair">GBP/JPY</div><div class="sub">British Pound / Yen</div></div><div class="val">+6,02%<span class="direction">▲ Bullish</span></div></div>
+      <div class="row"><div><div class="pair">USD/CAD</div><div class="sub">US Dollar / Canadian</div></div><div class="val">+5,84%<span class="direction">▲ Bullish</span></div></div>
+      <div class="row"><div><div class="pair">CAD/CHF</div><div class="sub">Canadian Dollar / Swiss Franc</div></div><div class="val bear">−4,29%<span class="direction">▼ Bearish</span></div></div></article>
+    <article class="market"><div class="market-head">Crypto <span class="badge" style="color:#278062;background:#e8f5ee">24/7</span><span class="count">5 pair</span></div><div class="tablehead"><span>PAIR / INSTRUMEN</span><span>SKOR GABUNGAN</span></div>
+      <div class="row"><div><div class="pair">BNB/USD</div><div class="sub">Binance Coin</div></div><div class="val">+0,15%<span class="direction">▲ Bullish</span></div></div>
+      <div class="row"><div><div class="pair">ETH/USD</div><div class="sub">Ethereum Flow</div></div><div class="val">+0,09%<span class="direction">▲ Bullish</span></div></div>
+      <div class="row"><div><div class="pair">BTC/USD</div><div class="sub">Bitcoin Flow</div></div><div class="val">+0,04%<span class="direction">▲ Bullish</span></div></div>
+      <div class="row"><div><div class="pair">XRP/USD</div><div class="sub">Ripple Flow</div></div><div class="val bear">−0,03%<span class="direction">▼ Bearish</span></div></div></article>
+  </section>
+  <div class="note">Nilai mengikuti gabungan trading style aktif. Ringkasan pasar dan berita pada mockup ini adalah contoh, bukan data langsung.</div>
+
+  <section class="analysis">
+    <div class="analysis-top"><div><div class="eyebrow">Forex / Analisis Pair</div><h2>CAD/CHF</h2><p>Canadian Dollar / Swiss Franc　 ·　 ROC −4,29%</p></div><div class="status">Bearish<br><small style="font-size:9px;color:#7e8c85;font-weight:500">Bias Market</small></div></div>
+    <div class="cards"><div class="mini">Scalping <span>▼ Strong</span></div><div class="mini">Intraday <span>▼ Bearish</span></div><div class="mini">Swing <span>▼ Strong</span></div></div>
+  </section>
+  <div class="demo">Mockup tampilan HTML. Agenda kalender dan berita dalam mockup ini disesuaikan dengan kebutuhan terminal Anda.</div>
+</div>
+
+<script>
+function downloadCurrentHTML() {
+  const htmlContent = '<!doctype html>\\n' + document.documentElement.outerHTML;
+  const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'market-workspace-refined.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>

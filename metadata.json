@@ -1,0 +1,6 @@
+{
+  "name": "FlowMonitor - Currency Strength & Multi-Asset Flow Dashboard",
+  "description": "Unified institutional capital flow monitor, 28 forex pair screener, and multi-timeframe divergence terminal for Forex, Commodities, Crypto, and Indices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

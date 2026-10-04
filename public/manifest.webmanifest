@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "FlowMonitor — Institutional Market Flow",
+  "short_name": "FlowMonitor",
+  "description": "Unified institutional capital flow monitor, 28 forex pair screener, and multi-timeframe divergence terminal.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0b101d",
+  "background_color": "#0b101d",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
