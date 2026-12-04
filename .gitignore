@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+.tg-runtime/
+.release-history.json

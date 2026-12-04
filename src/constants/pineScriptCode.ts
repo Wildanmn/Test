@@ -99,7 +99,7 @@ f_display(float value) =>
     na(value) ? "—" : str.tostring(value, "0.###") + "%"
 
 f_color(float value) =>
-    na(value) ? color.gray : value > 0 ? color.lime : value < 0 ? color.red : color.silver
+    na(value) ? color.gray : value > 0.01 ? color.lime : value < -0.01 ? color.red : color.silver
 
 // ============================================================
 // ASSET LIST

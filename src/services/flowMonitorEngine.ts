@@ -1,3 +1,4 @@
+import { apiRequest } from './apiClient';
 import {
   FlowAssetCategory,
   FlowItem,
@@ -320,11 +321,7 @@ export async function fetchFlowMonitorLatest(workerUrl?: string): Promise<{
   data: FlowSnapshot;
 }> {
   const query = workerUrl ? `?workerUrl=${encodeURIComponent(workerUrl)}` : '';
-  const res = await fetch(`/api/flow-monitor/latest${query}`);
-  if (!res.ok) {
-    throw new Error(`Flow monitor request failed: ${res.status}`);
-  }
-  return await res.json();
+  return apiRequest(`/api/flow-monitor/latest${query}`, { attachAuth: Boolean(workerUrl) });
 }
 
 export async function fetchFlowMonitorHistory(workerUrl?: string): Promise<{
@@ -332,11 +329,7 @@ export async function fetchFlowMonitorHistory(workerUrl?: string): Promise<{
   data: FlowSnapshot[];
 }> {
   const query = workerUrl ? `?workerUrl=${encodeURIComponent(workerUrl)}` : '';
-  const res = await fetch(`/api/flow-monitor/history${query}`);
-  if (!res.ok) {
-    throw new Error(`Flow monitor history request failed: ${res.status}`);
-  }
-  return await res.json();
+  return apiRequest(`/api/flow-monitor/history${query}`, { attachAuth: Boolean(workerUrl) });
 }
 
 export async function fetchFlowMonitorStreaks(workerUrl?: string): Promise<{
@@ -344,11 +337,7 @@ export async function fetchFlowMonitorStreaks(workerUrl?: string): Promise<{
   window?: number;
 }> {
   const query = workerUrl ? `?workerUrl=${encodeURIComponent(workerUrl)}` : '';
-  const res = await fetch(`/api/flow-monitor/streaks${query}`);
-  if (!res.ok) {
-    throw new Error(`Flow monitor streaks request failed: ${res.status}`);
-  }
-  return await res.json();
+  return apiRequest(`/api/flow-monitor/streaks${query}`, { attachAuth: Boolean(workerUrl) });
 }
 
 export async function testWorkerConnection(workerUrl: string): Promise<{
@@ -358,10 +347,16 @@ export async function testWorkerConnection(workerUrl: string): Promise<{
   details?: any;
   error?: string;
 }> {
-  const res = await fetch('/api/flow-monitor/test-connection', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ workerUrl }),
-  });
-  return await res.json();
+  try {
+    return await apiRequest('/api/flow-monitor/test-connection', {
+      method: 'POST',
+      body: { workerUrl },
+      attachAuth: true,
+    });
+  } catch (err: any) {
+    return {
+      ok: false,
+      error: err?.message || 'Gagal menghubungi worker.',
+    };
+  }
 }

@@ -3,6 +3,7 @@
  */
 
 import { CurrencyCode, StrengthSnapshot } from '../types/forex';
+import { apiRequest } from './apiClient';
 
 export interface WebCurrencySeries {
   key: CurrencyCode;
@@ -20,11 +21,9 @@ export interface LiveSourceResult {
 
 export async function fetchLiveCurrencyStrengthWebData(range: '1d' | '2d' = '1d'): Promise<LiveSourceResult | null> {
   try {
-    const res = await fetch(`/api/currency-strength-live?range=${range}&_=${Date.now()}`);
-    if (!res.ok) {
-      throw new Error(`Failed to fetch from API: ${res.status}`);
-    }
-    const payload = await res.json();
+    const payload = await apiRequest<any>(`/api/currency-strength-live?range=${range}&_=${Date.now()}`, {
+      attachAuth: false,
+    });
     const dataList: WebCurrencySeries[] = payload.data || payload;
     if (!Array.isArray(dataList) || dataList.length === 0) {
       return null;

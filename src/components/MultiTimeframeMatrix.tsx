@@ -464,19 +464,19 @@ export default function MultiTimeframeMatrix() {
         <div className="legend">
           <div className="legenditems">
             <span className="legenditem">
-              <i className="strong" /> ≥ 7,5 Kuat bullish
+              ≥ 7,5 Kuat bullish
             </span>
             <span className="legenditem">
-              <i className="bull" /> 5,8–&lt;7,5 Bullish
+              5,8–&lt;7,5 Bullish
             </span>
             <span className="legenditem">
-              <i className="neutral" /> 4,2–&lt;5,8 Netral
+              4,2–&lt;5,8 Netral
             </span>
             <span className="legenditem">
-              <i className="weak" /> 2,5–&lt;4,2 Lemah
+              2,5–&lt;4,2 Lemah
             </span>
             <span className="legenditem">
-              <i className="bear" /> &lt;2,5 Kuat bearish
+              &lt;2,5 Kuat bearish
             </span>
           </div>
           <span className="legendcaption">Skala 0–10; geser tabel pada layar kecil</span>

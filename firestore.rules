@@ -6,8 +6,13 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Lightweight server-readiness probe document for SDK connection check
+    match /test/connection {
+      allow get: if true;
+    }
+
     function isSignedIn() {
-      return request.auth != null;
+      return request.auth != null && request.auth.token.email_verified == true;
     }
 
     function isValidId(id) {
@@ -18,50 +23,106 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
+    function isImmutableKey(field) {
+      return !(field in resource.data) || request.resource.data[field] == resource.data[field];
+    }
+
     function isValidUserProfile(data, userId) {
       return data.keys().hasAll(['userId', 'email'])
+        && data.keys().hasOnly(['userId', 'displayName', 'email', 'photoURL', 'createdAt', 'updatedAt'])
         && data.userId == userId
-        && data.email is string
-        && data.email.size() <= 150
+        && data.email is string && data.email.size() > 0 && data.email.size() <= 150
         && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 100))
-        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500));
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 50))
+        && (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 50));
     }
 
     function isValidUserSettings(data, userId) {
       return data.keys().hasAll(['userId'])
+        && data.keys().hasOnly([
+          'userId',
+          'workerUrl',
+          'selectedTimeframe',
+          'theme',
+          'favoritePairs',
+          'watchlistPairs',
+          'alertSoundEnabled',
+          'streakThreshold',
+          'telegramEnabled',
+          'telegramMinScore',
+          'updatedAt'
+        ])
         && data.userId == userId
         && (!('workerUrl' in data) || (data.workerUrl is string && data.workerUrl.size() <= 300))
-        && (!('apiKey' in data) || (data.apiKey is string && data.apiKey.size() <= 128))
         && (!('selectedTimeframe' in data) || (data.selectedTimeframe is string && data.selectedTimeframe.size() <= 10))
+        && (!('theme' in data) || data.theme in ['dark', 'light', 'system'])
         && (!('streakThreshold' in data) || (data.streakThreshold is number && data.streakThreshold >= 1 && data.streakThreshold <= 60))
-        && (!('favoritePairs' in data) || (data.favoritePairs is list && data.favoritePairs.size() <= 30));
+        && (!('favoritePairs' in data) || (data.favoritePairs is list && data.favoritePairs.size() <= 30))
+        && (!('watchlistPairs' in data) || (data.watchlistPairs is list && data.watchlistPairs.size() <= 30))
+        && (!('alertSoundEnabled' in data) || data.alertSoundEnabled is bool)
+        && (!('telegramEnabled' in data) || data.telegramEnabled is bool)
+        && (!('telegramMinScore' in data) || (data.telegramMinScore is number && data.telegramMinScore >= 0 && data.telegramMinScore <= 10))
+        && (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 50));
     }
 
-    function isValidJournalEntry(data, userId) {
-      return data.keys().hasAll(['id', 'userId', 'pair', 'category', 'dir', 'timestamp'])
+    function isValidJournalEntry(data, userId, entryId) {
+      return data.keys().hasAll(['id', 'userId', 'pair', 'category', 'dir', 'timestamp', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'pair', 'category', 'dir', 'roc', 'price', 'notes', 'timestamp', 'createdAt'])
+        && data.id == entryId
         && data.userId == userId
-        && data.pair is string && data.pair.size() <= 30
+        && data.pair is string && data.pair.size() > 0 && data.pair.size() <= 30
         && data.category in ['crypto', 'metals', 'inst', 'forex']
         && data.dir in ['LONG', 'SHORT', 'NEUTRAL']
+        && (!('roc' in data) || data.roc is number)
+        && (!('price' in data) || data.price is number)
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
         && data.timestamp is number
-        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000));
+        && data.createdAt is string && data.createdAt.size() <= 50;
     }
 
-    function isValidStreakAlert(data, userId) {
+    function isValidStreakAlert(data, userId, alertId) {
       return data.keys().hasAll(['id', 'userId', 'pair', 'category', 'dir', 'streakCount', 'timestamp'])
+        && data.keys().hasOnly(['id', 'userId', 'pair', 'category', 'dir', 'streakCount', 'roc', 'timeString', 'timestamp', 'createdAt'])
+        && data.id == alertId
         && data.userId == userId
-        && data.pair is string && data.pair.size() <= 30
+        && data.pair is string && data.pair.size() > 0 && data.pair.size() <= 30
         && data.category in ['crypto', 'metals', 'inst', 'forex']
         && data.dir in ['LONG', 'SHORT']
         && data.streakCount is number && data.streakCount >= 1
-        && data.timestamp is number;
+        && (!('roc' in data) || data.roc is number)
+        && (!('timeString' in data) || (data.timeString is string && data.timeString.size() <= 50))
+        && data.timestamp is number
+        && (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 50));
+    }
+
+    function isValidPairAlert(data, userId, alertId) {
+      return data.keys().hasAll(['id', 'userId', 'pair', 'type', 'condition', 'threshold', 'active', 'triggered', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'pair', 'type', 'condition', 'threshold', 'note', 'active', 'triggered', 'triggeredAt', 'lastTriggeredValue', 'createdAt'])
+        && data.id == alertId
+        && data.userId == userId
+        && data.pair is string && data.pair.size() > 0 && data.pair.size() <= 20
+        && data.type in ['divergence', 'price']
+        && data.condition in ['abs_gte', 'bull_gte', 'bear_lte', 'rank_extreme', 'price_above', 'price_below']
+        && data.threshold is number
+        && data.active is bool
+        && data.triggered is bool
+        && data.createdAt is string && data.createdAt.size() <= 50
+        && (!('note' in data) || (data.note is string && data.note.size() <= 200))
+        && (!('triggeredAt' in data) || (data.triggeredAt is string && data.triggeredAt.size() <= 50))
+        && (!('lastTriggeredValue' in data) || data.lastTriggeredValue is number);
     }
 
     // User profile documents
     match /user_profiles/{userId} {
       allow get: if isOwner(userId) && isValidId(userId);
       allow create: if isOwner(userId) && isValidId(userId) && isValidUserProfile(request.resource.data, userId);
-      allow update: if isOwner(userId) && isValidId(userId) && isValidUserProfile(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(request.resource.data, userId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'updatedAt'])
+        && isImmutableKey('userId')
+        && isImmutableKey('createdAt');
       allow delete: if isOwner(userId) && isValidId(userId);
     }
 
@@ -69,7 +130,10 @@ service cloud.firestore {
     match /user_settings/{userId} {
       allow get: if isOwner(userId) && isValidId(userId);
       allow create: if isOwner(userId) && isValidId(userId) && isValidUserSettings(request.resource.data, userId);
-      allow update: if isOwner(userId) && isValidId(userId) && isValidUserSettings(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserSettings(request.resource.data, userId)
+        && isImmutableKey('userId');
       allow delete: if isOwner(userId) && isValidId(userId);
     }
 
@@ -79,15 +143,41 @@ service cloud.firestore {
 
       match /journal/{entryId} {
         allow get, list: if isOwner(userId) && isValidId(userId);
-        allow create: if isOwner(userId) && isValidId(userId) && isValidId(entryId) && isValidJournalEntry(request.resource.data, userId);
-        allow update: if isOwner(userId) && isValidId(userId) && isValidId(entryId) && isValidJournalEntry(request.resource.data, userId);
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(entryId) && isValidJournalEntry(request.resource.data, userId, entryId);
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(entryId)
+          && isValidJournalEntry(request.resource.data, userId, entryId)
+          && isImmutableKey('id')
+          && isImmutableKey('userId')
+          && isImmutableKey('createdAt');
         allow delete: if isOwner(userId) && isValidId(userId) && isValidId(entryId);
       }
 
       match /alerts/{alertId} {
         allow get, list: if isOwner(userId) && isValidId(userId);
-        allow create: if isOwner(userId) && isValidId(userId) && isValidId(alertId) && isValidStreakAlert(request.resource.data, userId);
-        allow update: if isOwner(userId) && isValidId(userId) && isValidId(alertId) && isValidStreakAlert(request.resource.data, userId);
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(alertId) && isValidStreakAlert(request.resource.data, userId, alertId);
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(alertId)
+          && isValidStreakAlert(request.resource.data, userId, alertId)
+          && isImmutableKey('id')
+          && isImmutableKey('userId')
+          && isImmutableKey('createdAt');
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(alertId);
+      }
+
+      match /pair_alerts/{alertId} {
+        allow get, list: if isOwner(userId) && isValidId(userId);
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(alertId) && isValidPairAlert(request.resource.data, userId, alertId);
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(alertId)
+          && isValidPairAlert(request.resource.data, userId, alertId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active', 'triggered', 'triggeredAt', 'lastTriggeredValue', 'note', 'threshold', 'condition'])
+          && isImmutableKey('id')
+          && isImmutableKey('userId')
+          && isImmutableKey('createdAt');
         allow delete: if isOwner(userId) && isValidId(userId) && isValidId(alertId);
       }
     }

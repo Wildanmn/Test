@@ -22,7 +22,21 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
       onSuccess();
       onClose();
     } catch (err: any) {
-      setError(err?.message || 'Gagal login dengan Google');
+      const code = err?.code || '';
+      const message = err?.message || '';
+      const isCancelled =
+        code === 'auth/user-cancelled' ||
+        code === 'auth/popup-closed-by-user' ||
+        code === 'auth/cancelled-popup-request' ||
+        message.includes('user-cancelled') ||
+        message.includes('popup-closed') ||
+        message.includes('denied access');
+
+      if (isCancelled) {
+        setError('Login dibatalkan oleh pengguna.');
+      } else {
+        setError(message || 'Gagal login dengan Google');
+      }
     } finally {
       setIsLoading(false);
     }

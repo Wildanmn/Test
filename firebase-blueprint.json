@@ -37,7 +37,7 @@
     },
     "UserSettings": {
       "title": "UserSettings",
-      "description": "Custom configuration including Cloudflare Worker URL, favorite pairs, and alert thresholds",
+      "description": "User-scoped UI preferences, watchlist pairs, and Flow Monitor configuration (excludes server secrets)",
       "type": "object",
       "properties": {
         "userId": {
@@ -46,13 +46,8 @@
         },
         "workerUrl": {
           "type": "string",
-          "description": "Custom Cloudflare Worker URL for Flow Monitor",
+          "description": "Custom HTTPS Cloudflare Worker URL for Flow Monitor",
           "maxLength": 300
-        },
-        "apiKey": {
-          "type": "string",
-          "description": "Optional API Key for webhook access",
-          "maxLength": 128
         },
         "selectedTimeframe": {
           "type": "string",
@@ -66,11 +61,27 @@
         },
         "favoritePairs": {
           "type": "array",
-          "description": "List of pinned favorite pairs"
+          "description": "List of pinned favorite pairs (max 30)"
+        },
+        "watchlistPairs": {
+          "type": "array",
+          "description": "Synced Forex watchlist pairs (max 30)"
+        },
+        "alertSoundEnabled": {
+          "type": "boolean",
+          "description": "Whether browser audio chime is enabled for triggered alerts"
         },
         "streakThreshold": {
           "type": "number",
           "description": "Consecutive bars required for streak alert"
+        },
+        "telegramEnabled": {
+          "type": "boolean",
+          "description": "Admin toggle state mirrored for UI convenience"
+        },
+        "telegramMinScore": {
+          "type": "number",
+          "description": "Minimum strength threshold preference"
         },
         "updatedAt": {
           "type": "string",
@@ -129,7 +140,7 @@
           "description": "Creation ISO timestamp"
         }
       },
-      "required": ["id", "userId", "pair", "category", "dir", "timestamp"]
+      "required": ["id", "userId", "pair", "category", "dir", "timestamp", "createdAt"]
     },
     "StreakAlert": {
       "title": "StreakAlert",
@@ -181,6 +192,66 @@
         }
       },
       "required": ["id", "userId", "pair", "category", "dir", "streakCount", "timestamp"]
+    },
+    "PairAlert": {
+      "title": "PairAlert",
+      "description": "User-configured price or currency strength divergence alert rule for a Forex pair",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique alert rule identifier"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "pair": {
+          "type": "string",
+          "description": "Forex pair symbol (e.g. EUR/USD)",
+          "maxLength": 20
+        },
+        "type": {
+          "type": "string",
+          "description": "Alert metric type",
+          "enum": ["divergence", "price"]
+        },
+        "condition": {
+          "type": "string",
+          "description": "Trigger condition operator",
+          "enum": ["abs_gte", "bull_gte", "bear_lte", "rank_extreme", "price_above", "price_below"]
+        },
+        "threshold": {
+          "type": "number",
+          "description": "Target threshold value"
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional user note for the alert",
+          "maxLength": 200
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether alert is armed"
+        },
+        "triggered": {
+          "type": "boolean",
+          "description": "Whether alert has been triggered"
+        },
+        "triggeredAt": {
+          "type": "string",
+          "description": "Formatted timestamp when triggered"
+        },
+        "lastTriggeredValue": {
+          "type": "number",
+          "description": "Metric value when triggered"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO creation timestamp"
+        }
+      },
+      "required": ["id", "userId", "pair", "type", "condition", "threshold", "active", "triggered", "createdAt"]
     }
   },
   "firestore": {
@@ -190,7 +261,7 @@
     },
     "/user_settings/{userId}": {
       "schema": "#/entities/UserSettings",
-      "description": "User specific app configuration and worker preferences"
+      "description": "User specific app configuration, watchlist, and worker preferences"
     },
     "/users/{userId}/journal/{entryId}": {
       "schema": "#/entities/JournalEntry",
@@ -199,6 +270,10 @@
     "/users/{userId}/alerts/{alertId}": {
       "schema": "#/entities/StreakAlert",
       "description": "Private streak alert notifications for each user"
+    },
+    "/users/{userId}/pair_alerts/{alertId}": {
+      "schema": "#/entities/PairAlert",
+      "description": "Private price and strength-divergence alert rules per user"
     }
   }
 }

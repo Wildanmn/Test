@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "FlowMonitor — Institutional Market Flow",
-  "short_name": "FlowMonitor",
-  "description": "Unified institutional capital flow monitor, 28 forex pair screener, and multi-timeframe divergence terminal.",
+  "name": "ArahMarket — Market Intelligence",
+  "short_name": "ArahMarket",
+  "description": "Platform Market Intelligence ArahMarket: Pantau arah pasar, kekuatan momentum currency strength, dan konfluensi multi-timeframe.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

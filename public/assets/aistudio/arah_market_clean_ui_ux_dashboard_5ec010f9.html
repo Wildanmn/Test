@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arah Market — Bento Command Center &amp; 3 Sinyal Entry Teratas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F1F5F9;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --border-subtle: #E2E8F0;
+    }
+
+    html.dark {
+      --bg-canvas: #0B0E14;
+      --bg-surface: #121721;
+      --bg-elevated: #18202E;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --border-subtle: #1F2937;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bento-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -8px rgba(15, 23, 42, 0.06);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    html.dark .bento-card {
+      box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    .bento-subpanel {
+      background-color: var(--bg-elevated);
+      border-radius: 12px;
+      transition: background-color 0.2s ease;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.5);
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+    }
+    .pulse-dot {
+      animation: livePulse 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-emerald-500/20 selection:text-emerald-400">
+
+  <!-- =========================================================
+       TOP SLIM COMMAND HEADER
+  ========================================================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/90 bg-white/90 dark:bg-[#0B0E14]/90 backdrop-blur-md">
+    <div class="max-w-[1460px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Arah Market Logo & Wordmark -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-sm shadow-emerald-600/25">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 17L10 6L15 14L20 8" />
+            <path d="M16 8H20V12" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-base font-extrabold tracking-tight leading-none text-slate-900 dark:text-white">
+            ARAH <span class="text-emerald-600 dark:text-emerald-400">MARKET</span>
+          </span>
+          <span class="text-[10px] font-semibold tracking-widest uppercase text-slate-400 mt-1">Bento Quant Terminal</span>
+        </div>
+      </div>
+
+      <!-- Center: Trading Style Pill Selector -->
+      <div class="hidden md:flex items-center gap-2">
+        <span class="text-xs font-medium text-slate-400">Gaya:</span>
+        <div class="inline-flex items-center bg-slate-100 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200/70 dark:border-slate-800" role="group" aria-label="Gaya Trading">
+          <button data-style="Scalping" class="style-toggle px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Scalping</button>
+          <button data-style="Intraday" class="style-toggle px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-emerald-600/20 text-emerald-700 dark:text-emerald-400 shadow-2xs transition-all">Intraday</button>
+          <button data-style="Swing" class="style-toggle px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Swing</button>
+        </div>
+      </div>
+
+      <!-- Right: View Mode, Theme Toggle, ? Cara Pakai, Refresh -->
+      <div class="flex items-center gap-2">
+        <!-- Simpel vs Detail Toggle -->
+        <div class="inline-flex items-center bg-slate-100 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200/70 dark:border-slate-800" role="group" aria-label="Mode Tampilan">
+          <button data-view="Simpel" class="view-toggle px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Simpel</button>
+          <button data-view="Detail" class="view-toggle px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs transition-all">Detail</button>
+        </div>
+
+        <!-- Dark/Light Theme Toggle -->
+        <button id="themeToggleBtn" title="Ganti Tema Gelap / Terang" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+          <svg id="sunIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <!-- ? Cara Pakai -->
+        <button id="helpModalBtn" class="hidden sm:inline-flex h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold items-center gap-1 transition-colors">
+          ? Cara Pakai
+        </button>
+
+        <!-- Refresh Button -->
+        <button id="refreshBtn" class="h-9 px-3 sm:px-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+          <svg id="refreshIcon" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+          <span class="hidden lg:inline">Refresh</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Style Selector Strip -->
+    <div class="md:hidden border-t border-slate-200/70 dark:border-slate-800/80 px-4 py-2 flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-900/50">
+      <div class="flex items-center gap-1.5">
+        <span class="text-[11px] font-medium text-slate-400">Gaya:</span>
+        <div class="inline-flex items-center bg-slate-200/60 dark:bg-slate-800 p-0.5 rounded-lg">
+          <button data-style="Scalping" class="style-toggle px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 dark:text-slate-400">Scalping</button>
+          <button data-style="Intraday" class="style-toggle px-2.5 py-1 rounded-md text-[11px] font-bold bg-white dark:bg-emerald-600/20 text-emerald-700 dark:text-emerald-400">Intraday</button>
+          <button data-style="Swing" class="style-toggle px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 dark:text-slate-400">Swing</button>
+        </div>
+      </div>
+      <button id="helpModalBtnMobile" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-emerald-400">? Cara Pakai</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN BENTO GRID & DUAL-PANE WORKSPACE
+  ========================================================== -->
+  <main class="max-w-[1460px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- =======================================================
+         1. TOP BENTO ROW (Asymmetric 58% Spectrum / 42% Hero Focus)
+    ======================================================== -->
+    <section aria-label="Ringkasan Kekuatan Mata Uang dan Fokus Eksekusi" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+      <!-- LEFT BENTO (7 cols ~ 58%): Currency Strength Spectrum -->
+      <div class="lg:col-span-7 bento-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Currency Strength Spectrum
+              </h2>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                Scalping + Intraday + Swing
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Langkah 1: Pasangkan mata uang Terkuat (<strong class="text-emerald-600 dark:text-emerald-400">#1</strong>) melawan Terlemah (<strong class="text-rose-600 dark:text-rose-400">#8</strong>) sebagai arah utama.
+            </p>
+          </div>
+          <span id="updateTimestamp" class="text-[11px] font-mono text-slate-400 tabular-nums">
+            Update: Baru saja
+          </span>
+        </div>
+
+        <!-- Divergent Spectrum Comparison Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <!-- Strongest Column (#1 - #3) -->
+          <div class="bento-subpanel p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 pb-1 border-b border-slate-200/60 dark:border-slate-700/60">
+              <span>Dominan Naik (#1–#3)</span>
+              <span>Skor Kekuatan</span>
+            </div>
+            <div id="spectrumStrongest" class="space-y-2.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Weakest Column (#8 - #6) -->
+          <div class="bento-subpanel p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400 pb-1 border-b border-slate-200/60 dark:border-slate-700/60">
+              <span>Dominan Turun (#8–#6)</span>
+              <span>Skor Kelemahan</span>
+            </div>
+            <div id="spectrumWeakest" class="space-y-2.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT BENTO (5 cols ~ 42%): Hero Execution Focus -->
+      <div class="lg:col-span-5 bento-card p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden border-emerald-500/30 dark:border-emerald-500/25">
+        <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/[0.07] via-transparent to-transparent pointer-events-none"></div>
+
+        <div class="relative space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[11px] font-extrabold tracking-wider uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></span>
+              Hero Execution Focus
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold tracking-wide">
+              LANJUT KUAT
+            </span>
+          </div>
+
+          <div class="pt-1">
+            <div class="flex flex-wrap items-baseline gap-2.5 tabular-nums">
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-600 dark:text-emerald-400">
+                ▲ BUY CAD/JPY
+              </h2>
+              <span class="font-mono text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                @ 112,520
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              Tren besar (1H–8H) kompak, kekuatan masih melebar &amp; ruang jalan sehat. Didukung keramaian pasar normal (<strong class="font-mono text-slate-900 dark:text-white">RVOL 0,90x</strong>).
+            </p>
+          </div>
+        </div>
+
+        <div class="relative pt-5 mt-4 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-4 text-xs tabular-nums">
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-slate-400">Harga Wajar (VWAP)</span>
+              <span class="font-mono font-bold text-slate-900 dark:text-white">112,119 <span class="text-emerald-500">(+0,36%)</span></span>
+            </div>
+            <div class="h-7 w-px bg-slate-200 dark:bg-slate-800"></div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-slate-400">TF Searah</span>
+              <span class="font-mono font-bold text-slate-900 dark:text-white">8/9 TF (89%)</span>
+            </div>
+          </div>
+
+          <button onclick="focusPairAndScroll('CAD/JPY')" class="h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm shadow-emerald-600/20 flex items-center gap-2 transition-all active:scale-95">
+            <span>Buka Grafik CAD/JPY</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =======================================================
+         2. MIDDLE SECTION: 3 SINYAL ENTRY TERATAS (3 Priority Cards)
+    ======================================================== -->
+    <section aria-labelledby="sec2-title" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 id="sec2-title" class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+            3 Sinyal Entry Teratas — Output Prioritas Potensial
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Langkah 2: Fokus pilih kartu berstatus <strong class="text-emerald-600 dark:text-emerald-400">VALID RUNNING / SIAP ENTRY</strong> (Hijau). Jika status merah <strong class="text-rose-500">RAWAN MANIPULASI</strong>, tunggu volume ramai dulu.
+          </p>
+        </div>
+        <span class="text-[11px] font-medium text-slate-400">
+          Klik kartu untuk menyinkronkan ke Dual-Pane Chart di bawah
+        </span>
+      </div>
+
+      <div id="priorityCardsGrid" class="grid grid-cols-1 xl:grid-cols-3 gap-5 items-stretch">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. BOTTOM DUAL-PANE WORKSPACE (50% Left / 50% Right)
+    ======================================================== -->
+    <section id="dualPaneWorkspace" aria-labelledby="sec3-title" class="space-y-4 pt-2">
+      <!-- Workspace Bar + Quick Pair Switcher -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <h2 id="sec3-title" class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Bukti Cross &amp; Retest Indikator Asli (<span id="wsBaseQuoteLabel">USD vs JPY</span>) + Live Chart — <span id="wsPairTitle" class="text-emerald-600 dark:text-emerald-400">USD/JPY</span>
+          </h2>
+          <p id="wsCrossSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+            Cross BUY pukul 09.20 WIB (15j 50m lalu) · Retest &amp; Berjauhan Lagi pukul 00.15 WIB (55 mnt lalu)
+          </p>
+        </div>
+
+        <div id="workspacePairPills" class="flex flex-wrap items-center gap-2">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- 50% / 50% SIDE-BY-SIDE DUAL PANE -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- =====================================================
+             LEFT PANE (6 cols = 50%): Recommendation + Indicator SVG + VWAP/RVOL SVG
+        ====================================================== -->
+        <div class="lg:col-span-6 space-y-5">
+
+          <!-- A. Active Pair Recommendation Banner -->
+          <div id="activeRecommendationCard" class="bento-card p-5 space-y-4">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- B. Interactive SVG Chart 1: Bukti Cross & Retest Indikator Asli -->
+          <div class="bento-card p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums">
+                <span class="inline-flex items-center gap-1.5 font-extrabold text-slate-900 dark:text-white">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                  <span id="chart1BaseLabel">USD (19,29)</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-extrabold text-slate-900 dark:text-white">
+                  <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                  <span id="chart1QuoteLabel">JPY (-50,87)</span>
+                </span>
+              </div>
+
+              <div class="inline-flex items-center bg-slate-100 dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200/70 dark:border-slate-800">
+                <button onclick="setRangeMode('2hari')" data-range="2hari" class="range-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-500 dark:text-slate-400 transition-all">2 Hari</button>
+                <button onclick="setRangeMode('hariini')" data-range="hariini" class="range-btn px-2.5 py-1 rounded-md text-[11px] font-bold bg-white dark:bg-emerald-600 text-slate-900 dark:text-white shadow-2xs transition-all">Hari Ini</button>
+              </div>
+            </div>
+
+            <p id="chart1SummaryLine" class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+              1. Cross BUY: <strong class="text-slate-700 dark:text-slate-200">09.20 WIB</strong> · 2. Retest &amp; Jauh Lagi: <strong class="text-slate-700 dark:text-slate-200">00.15 WIB</strong> · Histori Searah BUY: <strong class="text-slate-700 dark:text-slate-200">4 Cross, 18 Retest</strong>
+            </p>
+
+            <div class="relative w-full h-[250px] rounded-xl bg-slate-50/70 dark:bg-[#0B0E14] border border-slate-200/60 dark:border-slate-800/90 overflow-hidden">
+              <svg id="indicatorSvg" class="w-full h-full" preserveAspectRatio="none"></svg>
+              <div id="indicatorTooltip" class="pointer-events-none hidden absolute z-20 px-3 py-2 rounded-xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 shadow-xl text-xs tabular-nums"></div>
+            </div>
+          </div>
+
+          <!-- C. Interactive SVG Chart 2: Harga Spot vs Harga Wajar (VWAP) & RVOL -->
+          <div class="bento-card p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums">
+                <span class="inline-flex items-center gap-1.5 font-extrabold text-slate-900 dark:text-white">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                  <span id="chart2SpotLabel">Harga Spot (160,587)</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-extrabold text-slate-900 dark:text-white">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                  <span id="chart2VwapLabel">Harga Wajar (VWAP) (159,906)</span>
+                </span>
+              </div>
+
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
+                SIAP ENTRY - PASAR RAMAI
+              </span>
+            </div>
+
+            <p id="chart2MetaLine" class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+              Jarak Harga Wajar: <strong class="text-emerald-500">+0,43%</strong> · Keramaian: <strong class="text-slate-700 dark:text-slate-200">0,80x (Sepi)</strong> (Peak <strong class="text-slate-700 dark:text-slate-200">3,93x</strong>) · Histori Entry (BUY): <strong class="text-slate-700 dark:text-slate-200">0x</strong>
+            </p>
+
+            <div class="relative w-full h-[240px] rounded-xl bg-slate-50/70 dark:bg-[#0B0E14] border border-slate-200/60 dark:border-slate-800/90 overflow-hidden">
+              <svg id="vwapSvg" class="w-full h-full" preserveAspectRatio="none"></svg>
+              <div id="vwapTooltip" class="pointer-events-none hidden absolute z-20 px-3 py-2 rounded-xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 shadow-xl text-xs tabular-nums"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- =====================================================
+             RIGHT PANE (6 cols = 50%): Live TradingView Widget + Riwayat Sinyal Table
+        ====================================================== -->
+        <div class="lg:col-span-6 space-y-5">
+
+          <!-- A. Live Official TradingView Advanced Chart Widget -->
+          <div class="bento-card overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/50 dark:bg-slate-900/40">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+                <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
+                  Live TradingView — <span id="tvSymbolLabel" class="font-mono text-emerald-600 dark:text-emerald-400">FX:USDJPY</span>
+                </h3>
+              </div>
+
+              <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200/70 dark:border-slate-800">
+                <button onclick="setTvInterval('5')" data-tf="5" class="tv-tf-btn px-2.5 py-1 rounded-md text-[11px] font-bold bg-white dark:bg-emerald-600 text-slate-900 dark:text-white shadow-2xs transition-all">5m</button>
+                <button onclick="setTvInterval('15')" data-tf="15" class="tv-tf-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-500 dark:text-slate-400 transition-all">15m</button>
+                <button onclick="setTvInterval('60')" data-tf="60" class="tv-tf-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-500 dark:text-slate-400 transition-all">1H</button>
+                <button onclick="setTvInterval('240')" data-tf="240" class="tv-tf-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-500 dark:text-slate-400 transition-all">4H</button>
+              </div>
+            </div>
+
+            <div id="tradingview_widget_container" class="w-full h-[430px] bg-white dark:bg-[#0B0E14]"></div>
+          </div>
+
+          <!-- B. Interactive Riwayat / Signal History Table -->
+          <div class="bento-card overflow-hidden">
+            <div class="p-5 border-b border-slate-200/70 dark:border-slate-800 space-y-3">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">
+                    Riwayat / Signal History (<span id="histBiasModeText">Bias BUY</span>) — <span id="histPairTitle">USD/JPY</span>
+                  </h3>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    Klik baris untuk sorot titik entry di grafik. <strong class="text-slate-700 dark:text-slate-200">A+ Terbaik</strong> = arah mata uang, harga wajar, &amp; pasar ramai (&ge;1,15x) kompak.
+                  </p>
+                </div>
+
+                <!-- Bias Mode Tabs -->
+                <div class="inline-flex items-center bg-slate-100 dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200/70 dark:border-slate-800">
+                  <button onclick="setHistoryBiasTab('searah')" data-biastab="searah" class="bias-tab-btn px-2.5 py-1 rounded-md text-[11px] font-bold bg-white dark:bg-emerald-600 text-slate-900 dark:text-white shadow-2xs transition-all">Searah Bias (BUY)</button>
+                  <button onclick="setHistoryBiasTab('flip')" data-biastab="flip" class="bias-tab-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-500 dark:text-slate-400 transition-all">Riwayat Flip Bias</button>
+                </div>
+              </div>
+
+              <!-- Filter Pills -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="setHistoryFilter('all')" data-hfilter="all" class="hfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 dark:bg-emerald-600 text-white transition-all">Semua (22)</button>
+                <button onclick="setHistoryFilter('indikator')" data-hfilter="indikator" class="hfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all">Indikator (22)</button>
+                <button onclick="setHistoryFilter('vwap')" data-hfilter="vwap" class="hfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all">VWAP (0)</button>
+                <button onclick="setHistoryFilter('aplus')" data-hfilter="aplus" class="hfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all">A+ Terbaik (7)</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto max-h-[340px] overflow-y-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="sticky top-0 z-10 bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-xs border-b border-slate-200/70 dark:border-slate-800 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                  <tr>
+                    <th class="py-2.5 px-4">Waktu</th>
+                    <th class="py-2.5 px-3">Arah &amp; Mutu</th>
+                    <th class="py-2.5 px-3">Pemicu</th>
+                    <th class="py-2.5 px-3">Harga &amp; Volume</th>
+                    <th class="py-2.5 px-4 text-right">Hasil</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       TOAST FEEDBACK BANNER
+  ========================================================== -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold shadow-2xl border border-white/10">
+    <span class="w-2 h-2 rounded-full bg-emerald-300 pulse-dot"></span>
+    <span id="toastText">Titik entry disorot pada grafik.</span>
+  </div>
+
+  <!-- =========================================================
+       MODAL: ? CARA PAKAI
+  ========================================================== -->
+  <div id="helpModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-xs p-4">
+    <div class="bento-card max-w-lg w-full p-6 space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-[10px] font-extrabold tracking-widest uppercase text-emerald-500">Panduan Eksekusi</span>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">Cara Membaca Bento Command Center</h3>
+        </div>
+        <button id="closeHelpBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div class="bento-subpanel p-3.5">
+          <strong class="text-slate-900 dark:text-white block mb-1">1. Currency Strength Spectrum (#1 vs #8)</strong>
+          Lihat jurang kekuatan mata uang di baris atas Bento. Pasangkan peringkat <strong class="text-emerald-500">#1</strong> dengan <strong class="text-rose-500">#8</strong> untuk arah tren makro terkuat.
+        </div>
+        <div class="bento-subpanel p-3.5">
+          <strong class="text-slate-900 dark:text-white block mb-1">2. Timeline Perjalanan &amp; Filter RVOL</strong>
+          Gunakan konektor langkah <strong>Awal Mulai Jalan → Pantulan Lanjut</strong> pada kartu prioritas. Utamakan sinyal dengan badge <span class="text-emerald-500 font-bold">VALID RUNNING</span> dan volume normal/ramai (&ge;0,90x).
+        </div>
+        <div class="bento-subpanel p-3.5">
+          <strong class="text-slate-900 dark:text-white block mb-1">3. Verifikasi Dual-Pane (Kiri vs Kanan)</strong>
+          Bandingkan pelebaran garis indikator &amp; <strong>Garis Harga Wajar (VWAP)</strong> di sisi kiri secara langsung dengan struktur candlestick <strong>Live TradingView</strong> di sisi kanan sebelum eksekusi.
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button id="confirmHelpBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition-colors">
+          Siap Trading
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FULL DATA & INTERACTIVE LOGIC
+  ========================================================== -->
+  <script>
+    const STRENGTH_SPECTRUM = {
+      strongest: [
+        { rank: '#1', code: 'USD', name: 'US Dollar', score: '+12,56', status: 'Terkuat Utama', pct: 89 },
+        { rank: '#2', code: 'CAD', name: 'Canadian Dollar', score: '+6,60', status: 'Kuat', pct: 52 },
+        { rank: '#3', code: 'NZD', name: 'New Zealand Dollar', score: '+2,30', status: 'Kuat', pct: 24 },
+      ],
+      weakest: [
+        { rank: '#8', code: 'JPY', name: 'Japanese Yen', score: '-14,11', status: 'Terlemah Utama', pct: 95 },
+        { rank: '#7', code: 'CHF', name: 'Swiss Franc', score: '-8,96', status: 'Lemah', pct: 64 },
+        { rank: '#6', code: 'EUR', name: 'Euro', score: '-1,98', status: 'Lemah', pct: 20 },
+      ]
+    };
+
+    const PAIRS_DATA = {
+      'USD/JPY': {
+        rank: 1,
+        pair: 'USD/JPY',
+        tvSymbol: 'FX:USDJPY',
+        base: 'USD',
+        quote: 'JPY',
+        direction: 'BUY',
+        livePrice: '160,589',
+        subtitle: 'USD Terkuat (#1) lawan JPY Terlemah (#8)',
+        startTime: '09.20 WIB',
+        startAgo: '15j 50m lalu',
+        retestTime: '00.15 WIB',
+        retestAgo: '55 mnt lalu · Bukaan +70,16',
+        retestNote: 'Sempat Retest (menyempit) pukul 00.15 WIB lalu memantul berjauhan lagi',
+        crossSubHeader: 'Cross BUY pukul 09.20 WIB (15j 50m lalu) · Retest & Berjauhan Lagi pukul 00.15 WIB (55 mnt lalu)',
+        timeframes: [
+          { name: 'Swing', tf: '4H–8H', cross: '19.50 WIB (5j 20m lalu)', retest: '01.05 WIB (5 mnt lalu)', pct: '+55,26%', tag: 'RETEST → JAUH LAGI' },
+          { name: 'Intraday', tf: '1H–3H', cross: '18.00 WIB (7j 10m lalu)', retest: '00.50 WIB (20 mnt lalu)', pct: '+22,72%', tag: 'RETEST → JAUH LAGI' },
+          { name: 'Scalping', tf: '5M–15M', cross: '01.10 WIB (5 mnt lalu)', retest: null, pct: '+2,01%', tag: 'CROSS → LANGSUNG JAUH' }
+        ],
+        fairPrice: '159,906',
+        fairDiff: '+0,43% di atas harga wajar',
+        rvol: '0,80x (Sepi)',
+        rvolPeak: 'Peak 3,93x',
+        statusType: 'warning',
+        statusBadge: 'RAWAN MANIPULASI',
+        statusDesc: 'Volume pasar sangat sepi (0,80x) — rawan gerak palsu.',
+        strengthDiff: '+26,66%',
+        tfAlignment: '9/9 TF Searah (100%)',
+        tfPct: 100,
+        trendEndurance: 'RAWAN BERBALIK',
+        trendNote: 'Volume pasar sangat sepi (0,80x) — rawan gerak palsu.',
+        cutLossRule: 'jika harga berbalik melewati Harga Wajar 159,906 atau garis USD & JPY bersilangan balik.',
+        retestSummary: 'Retest BUY (00.15 WIB)',
+        fairSummary: '+0,43% · 0,80x (Sepi)',
+        timeBadges: ['Swing: BUY (19.50)', 'Intraday: BUY (18.00)', 'Scalp: BUY (01.10)'],
+        baseScore: '19,29',
+        quoteScore: '-50,87',
+        spotNow: '160,587',
+        spotMeta: 'Jarak Harga Wajar: +0,43% · Keramaian: 0,80x (Sepi) (Peak 3,93x) · Histori Entry (BUY): 0x',
+        strengthSeries: [
+          { t: '05.00', b: 1.2, q: -1.5 },
+          { t: '07.15', b: 2.5, q: 3.1 },
+          { t: '09.20', b: -3.2, q: -4.1, event: 'CROSS BUY 09.20 WIB' },
+          { t: '12.50', b: -8.1, q: -16.2 },
+          { t: '15.00', b: -13.4, q: -25.6 },
+          { t: '17.50', b: -14.2, q: -31.5 },
+          { t: '20.00', b: 2.8, q: -38.4 },
+          { t: '22.55', b: 12.1, q: -46.9, event: 'RETEST — JAUH LAGI 23.15 WIB' },
+          { t: '01.10', b: 19.29, q: -50.87, entry: 'ENTRY BUY ▲' }
+        ],
+        spotSeries: [
+          { t: '13.15', s: 160.02, v: 159.74, rvol: 1.05 },
+          { t: '15.00', s: 159.92, v: 159.78, rvol: 0.60 },
+          { t: '16.00', s: 159.94, v: 159.81, rvol: 0.55 },
+          { t: '18.00', s: 160.02, v: 159.84, rvol: 0.82 },
+          { t: '20.00', s: 160.18, v: 159.87, rvol: 1.72 },
+          { t: '22.00', s: 160.48, v: 159.89, rvol: 2.15 },
+          { t: '23.00', s: 160.551, v: 159.906, rvol: 2.74, entry: 'RETEST 00.15 @ 160,551' },
+          { t: '01.00', s: 160.587, v: 159.906, rvol: 0.80, entry: 'BUY 160,587' }
+        ],
+        history: [
+          { time: 'Rab, 00.15 WIB', ago: '55 mnt lalu', dir: 'BUY', quality: 'A+ TERBAIK', isNew: true, type: 'aplus', trigger: 'Retest -> Jauh Lagi', triggerSub: 'Selisih indikator: +58,49', price: '@ 160,551', priceSub: 'RVOL 2,74x · VWAP 159,888', result: 'Skg: +6,1 pips (+0,04%)', resultSub: 'Max Searah: +6,1 pips' },
+          { time: 'Sel, 23.15 WIB', ago: '1j 55m lalu', dir: 'BUY', quality: 'A+ TERBAIK', isNew: false, type: 'aplus', trigger: 'Retest -> Jauh Lagi', triggerSub: 'Selisih indikator: +46,94', price: '@ 160,344', priceSub: 'RVOL 1,89x · VWAP 159,827', result: 'Skg: +26,8 pips (+0,17%)', resultSub: 'Max Searah: +26,8 pips' },
+          { time: 'Sel, 21.35 WIB', ago: '3j 35m lalu', dir: 'BUY', quality: 'A+ TERBAIK', isNew: false, type: 'aplus', trigger: 'Retest -> Jauh Lagi', triggerSub: 'Selisih indikator: +18,81', price: '@ 159,901', priceSub: 'RVOL 1,78x · VWAP 159,735', result: 'Skg: +71,1 pips (+0,44%)', resultSub: 'Max Searah: +71,1 pips' },
+          { time: 'Sel, 20.25 WIB', ago: '4j 45m lalu', dir: 'BUY', quality: 'SEARAH', isNew: false, type: 'indikator', trigger: 'Retest -> Jauh Lagi', triggerSub: 'Selisih indikator: +15,45', price: '@ 159,874', priceSub: 'RVOL 0,95x · VWAP 159,720', result: 'Skg: +73,8 pips (+0,46%)', resultSub: 'Max Searah: +73,8 pips' },
+          { time: 'Sel, 19.40 WIB', ago: '5j 30m lalu', dir: 'BUY', quality: 'A+ TERBAIK', isNew: false, type: 'aplus', trigger: 'Retest -> Jauh Lagi', triggerSub: 'Selisih indikator: +12,67', price: '@ 159,862', priceSub: 'RVOL 0,70x · VWAP 159,711', result: 'Skg: +75 pips (+0,47%)', resultSub: 'Max Searah: +75 pips' },
+          { time: 'Sel, 09.20 WIB', ago: '15j 50m lalu', dir: 'BUY', quality: 'CROSS AWAL', isNew: false, type: 'indikator', trigger: 'Cross Indikator', triggerSub: 'Selisih indikator: +2,14', price: 'Harga Spot —', priceSub: 'Di luar rentang 12H-24H VWAP', result: 'Spread Skg: +70,16', resultSub: 'Klik untuk cek titik indikator' }
+        ]
+      },
+      'CAD/JPY': {
+        rank: 2,
+        pair: 'CAD/JPY',
+        tvSymbol: 'FX:CADJPY',
+        base: 'CAD',
+        quote: 'JPY',
+        direction: 'BUY',
+        livePrice: '112,520',
+        subtitle: 'CAD Terkuat (#2) lawan JPY Terlemah (#8)',
+        startTime: '09.05 WIB',
+        startAgo: '16j 5m lalu',
+        retestTime: '00.55 WIB',
+        retestAgo: '15 mnt lalu · Bukaan +74,16',
+        retestNote: 'Sempat Retest (menyempit) pukul 00.55 WIB lalu memantul berjauhan lagi',
+        crossSubHeader: 'Cross BUY pukul 09.05 WIB (16j 5m lalu) · Retest & Berjauhan Lagi pukul 00.55 WIB (15 mnt lalu)',
+        timeframes: [
+          { name: 'Swing', tf: '4H–8H', cross: '20.50 WIB (4j 20m lalu)', retest: '00.55 WIB (15 mnt lalu)', pct: '+44,01%', tag: 'RETEST → JAUH LAGI' },
+          { name: 'Intraday', tf: '1H–3H', cross: '19.40 WIB (5j 30m lalu)', retest: '01.00 WIB (10 mnt lalu)', pct: '+14,58%', tag: 'RETEST → JAUH LAGI' },
+          { name: 'Scalping', tf: '5M–15M', cross: '01.05 WIB (5 mnt lalu)', retest: null, pct: '+3,53%', tag: 'CROSS → LANGSUNG JAUH' }
+        ],
+        fairPrice: '112,119',
+        fairDiff: '+0,36% di atas harga wajar',
+        rvol: '0,90x (Normal)',
+        rvolPeak: 'Peak 3,93x',
+        statusType: 'valid',
+        statusBadge: 'VALID RUNNING',
+        statusDesc: 'Breakout searah VWAP didukung volume ramai (0,90x) & spread melebar.',
+        strengthDiff: '+20,71%',
+        tfAlignment: '8/9 TF Searah (89%)',
+        tfPct: 89,
+        trendEndurance: 'LANJUT KUAT',
+        trendNote: 'Tren besar (1H–8H) kompak, kekuatan masih melebar & ruang jalan sehat.',
+        cutLossRule: 'jika harga berbalik melewati Harga Wajar 112,119 atau garis CAD & JPY bersilangan balik.',
+        retestSummary: 'Retest BUY (00.55 WIB)',
+        fairSummary: '+0,36% · 0,90x (Normal)',
+        timeBadges: ['Swing: BUY (20.50)', 'Intraday: BUY (19.40)', 'Scalp: BUY (01.05)'],
+        baseScore: '14,82',
+        quoteScore: '-50,87',
+        spotNow: '112,520',
+        spotMeta: 'Jarak Harga Wajar: +0,36% · Keramaian: 0,90x (Normal) (Peak 3,93x) · Histori Entry (BUY): 2x',
+        strengthSeries: [
+          { t: '05.00', b: -0.5, q: -1.5 },
+          { t: '07.15', b: 2.1, q: 3.0 },
+          { t: '09.05', b: 3.1, q: -2.8, event: 'CROSS BUY 09.05 WIB' },
+          { t: '12.50', b: 4.8, q: -16.5 },
+          { t: '15.00', b: 5.2, q: -24.8 },
+          { t: '17.50', b: 6.9, q: -32.4 },
+          { t: '20.00', b: 10.2, q: -39.5 },
+          { t: '22.55', b: 11.4, q: -48.5, event: 'RETEST — JAUH LAGI 00.55 WIB' },
+          { t: '01.10', b: 14.82, q: -50.87, entry: 'ENTRY BUY ▲' }
+        ],
+        spotSeries: [
+          { t: '13.15', s: 112.04, v: 111.96, rvol: 0.95 },
+          { t: '15.00', s: 112.12, v: 112.01, rvol: 0.88 },
+          { t: '16.00', s: 112.19, v: 112.04, rvol: 0.92 },
+          { t: '18.00', s: 112.27, v: 112.07, rvol: 1.25 },
+          { t: '20.00', s: 112.36, v: 112.09, rvol: 1.58 },
+          { t: '22.00', s: 112.45, v: 112.11, rvol: 1.74 },
+          { t: '00.55', s: 112.485, v: 112.119, rvol: 1.42, entry: 'RETEST 00.55 @ 112,485' },
+          { t: '01.00', s: 112.520, v: 112.119, rvol: 0.90, entry: 'BUY 112,520' }
+        ],
+        history: [
+          { time: 'Rab, 00.55 WIB', ago: '15 mnt lalu', dir: 'BUY', quality: 'A+ TERBAIK', isNew: true, type: 'aplus', trigger: 'Retest -> Jauh Lagi', triggerSub: 'Selisih indikator: +65,69', price: '@ 112,520', priceSub: 'RVOL 1,42x · VWAP 112,119', result: 'Skg: +6,1 pips (+0,05%)', resultSub: 'Max Searah: +6,1 pips' },
+          { time: 'Sel, 22.10 WIB', ago: '3j 00m lalu', dir: 'BUY', quality: 'A+ TERBAIK', isNew: false, type: 'aplus', trigger: 'Retest -> Jauh Lagi', triggerSub: 'Selisih indikator: +54,12', price: '@ 112,340', priceSub: 'RVOL 1,58x · VWAP 112,090', result: 'Skg: +18,0 pips (+0,16%)', resultSub: 'Max Searah: +18,0 pips' },
+          { time: 'Sel, 19.40 WIB', ago: '5j 30m lalu', dir: 'BUY', quality: 'SEARAH', isNew: false, type: 'indikator', trigger: 'Retest -> Jauh Lagi', triggerSub: 'Selisih indikator: +39,30', price: '@ 112,215', priceSub: 'RVOL 0,92x · VWAP 112,055', result: 'Skg: +30,5 pips (+0,27%)', resultSub: 'Max Searah: +30,5 pips' },
+          { time: 'Sel, 09.05 WIB', ago: '16j 5m lalu', dir: 'BUY', quality: 'CROSS AWAL', isNew: false, type: 'indikator', trigger: 'Cross Indikator', triggerSub: 'Selisih indikator: +5,90', price: '@ 111,980', priceSub: 'RVOL 1,18x · VWAP 111,950', result: 'Spread Skg: +74,16', resultSub: 'Klik untuk cek titik indikator' }
+        ]
+      },
+      'NZD/JPY': {
+        rank: 3,
+        pair: 'NZD/JPY',
+        tvSymbol: 'FX:NZDJPY',
+        base: 'NZD',
+        quote: 'JPY',
+        direction: 'BUY',
+        livePrice: '87,152',
+        subtitle: 'NZD Terkuat (#3) lawan JPY Terlemah (#8)',
+        startTime: '08.05 WIB',
+        startAgo: '17j 5m lalu',
+        retestTime: '00.55 WIB',
+        retestAgo: '15 mnt lalu · Bukaan +62,16',
+        retestNote: 'Sempat Retest (menyempit) pukul 00.55 WIB lalu memantul berjauhan lagi',
+        crossSubHeader: 'Cross BUY pukul 08.05 WIB (17j 5m lalu) · Retest & Berjauhan Lagi pukul 00.55 WIB (15 mnt lalu)',
+        timeframes: [
+          { name: 'Swing', tf: '4H–8H', cross: '22.35 WIB (2j 35m lalu)', retest: '00.55 WIB (15 mnt lalu)', pct: '+19,99%', tag: 'RETEST → JAUH LAGI' },
+          { name: 'Intraday', tf: '1H–3H', cross: '22.40 WIB (2j 30m lalu)', retest: '00.55 WIB (15 mnt lalu)', pct: '+24,70%', tag: 'RETEST → JAUH LAGI' },
+          { name: 'Scalping', tf: '5M–15M', cross: '01.05 WIB (5 mnt lalu)', retest: null, pct: '+4,55%', tag: 'CROSS → LANGSUNG JAUH' }
+        ],
+        fairPrice: '86,889',
+        fairDiff: '+0,30% di atas harga wajar',
+        rvol: '0,70x (Sepi)',
+        rvolPeak: 'Peak 3,93x',
+        statusType: 'warning',
+        statusBadge: 'RAWAN MANIPULASI',
+        statusDesc: 'Volume pasar sangat sepi (0,70x) — rawan gerak palsu.',
+        strengthDiff: '+16,41%',
+        tfAlignment: '9/9 TF Searah (100%)',
+        tfPct: 100,
+        trendEndurance: 'RAWAN BERBALIK',
+        trendNote: 'Volume pasar sangat sepi (0,70x) — rawan gerak palsu.',
+        cutLossRule: 'jika harga berbalik melewati Harga Wajar 86,889 atau garis NZD & JPY bersilangan balik.',
+        retestSummary: 'Retest BUY (00.55 WIB)',
+        fairSummary: '+0,30% · 0,70x (Sepi)',
+        timeBadges: ['Swing: BUY (22.35)', 'Intraday: BUY (22.40)', 'Scalp: BUY (01.05)'],
+        baseScore: '6,45',
+        quoteScore: '-50,87',
+        spotNow: '87,152',
+        spotMeta: 'Jarak Harga Wajar: +0,30% · Keramaian: 0,70x (Sepi) (Peak 3,93x) · Histori Entry (BUY): 1x',
+        strengthSeries: [
+          { t: '05.00', b: -1.1, q: -1.5 },
+          { t: '07.15', b: 0.6, q: 2.1 },
+          { t: '08.05', b: 1.9, q: -0.8, event: 'CROSS BUY 08.05 WIB' },
+          { t: '12.50', b: 2.0, q: -16.2 },
+          { t: '15.00', b: 1.8, q: -25.6 },
+          { t: '17.50', b: 3.2, q: -31.5 },
+          { t: '20.00', b: 4.8, q: -38.4 },
+          { t: '22.55', b: 5.2, q: -48.5, event: 'RETEST — JAUH LAGI 00.55 WIB' },
+          { t: '01.10', b: 6.45, q: -50.87, entry: 'ENTRY BUY ▲' }
+        ],
+        spotSeries: [
+          { t: '13.15', s: 86.85, v: 86.79, rvol: 0.78 },
+          { t: '15.00', s: 86.85, v: 86.82, rvol: 0.55 },
+          { t: '16.00', s: 86.91, v: 86.84, rvol: 0.60 },
+          { t: '18.00', s: 86.96, v: 86.86, rvol: 0.72 },
+          { t: '20.00', s: 87.05, v: 86.87, rvol: 1.25 },
+          { t: '22.00', s: 87.10, v: 86.88, rvol: 1.15 },
+          { t: '00.55', s: 87.135, v: 86.889, rvol: 1.35, entry: 'RETEST 00.55 @ 87,135' },
+          { t: '01.00', s: 87.152, v: 86.889, rvol: 0.70, entry: 'BUY 87,152' }
+        ],
+        history: [
+          { time: 'Rab, 00.55 WIB', ago: '15 mnt lalu', dir: 'BUY', quality: 'A+ TERBAIK', isNew: true, type: 'aplus', trigger: 'Retest -> Jauh Lagi', triggerSub: 'Selisih indikator: +57,32', price: '@ 87,135', priceSub: 'RVOL 1,35x · VWAP 86,889', result: 'Skg: +1,7 pips (+0,02%)', resultSub: 'Max Searah: +1,7 pips' },
+          { time: 'Sel, 22.40 WIB', ago: '2j 30m lalu', dir: 'BUY', quality: 'SEARAH', isNew: false, type: 'indikator', trigger: 'Retest -> Jauh Lagi', triggerSub: 'Selisih indikator: +43,20', price: '@ 87,060', priceSub: 'RVOL 1,25x · VWAP 86,870', result: 'Skg: +9,2 pips (+0,11%)', resultSub: 'Max Searah: +9,2 pips' },
+          { time: 'Sel, 08.05 WIB', ago: '17j 5m lalu', dir: 'BUY', quality: 'CROSS AWAL', isNew: false, type: 'indikator', trigger: 'Cross Indikator', triggerSub: 'Selisih indikator: +2,70', price: '@ 86,810', priceSub: 'RVOL 0,88x · VWAP 86,780', result: 'Spread Skg: +62,16', resultSub: 'Klik untuk cek titik indikator' }
+        ]
+      }
+    };
+
+    // GLOBAL INTERACTIVE STATE
+    let selectedPair = 'USD/JPY';
+    let selectedStyle = 'Intraday';
+    let viewMode = 'Detail';
+    let tvInterval = '5';
+    let historyFilter = 'all';
+
+    // 1. RENDER TOP BENTO: CURRENCY STRENGTH SPECTRUM
+    function renderSpectrum() {
+      const strongContainer = document.getElementById('spectrumStrongest');
+      const weakContainer = document.getElementById('spectrumWeakest');
+
+      strongContainer.innerHTML = STRENGTH_SPECTRUM.strongest.map(item => `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between gap-2 text-xs tabular-nums">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-extrabold flex items-center justify-center shrink-0">
+                ${item.rank}
+              </span>
+              <span class="font-extrabold text-slate-900 dark:text-white">${item.code}</span>
+              <span class="text-[11px] text-slate-400 truncate">${item.name}</span>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="font-mono font-extrabold text-emerald-600 dark:text-emerald-400">${item.score}</span>
+              <span class="text-[10px] text-slate-400 ml-1 hidden xl:inline">· ${item.status}</span>
+            </div>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-200/70 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-emerald-600 to-emerald-400" style="width: ${item.pct}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      weakContainer.innerHTML = STRENGTH_SPECTRUM.weakest.map(item => `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between gap-2 text-xs tabular-nums">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-400 font-mono text-[10px] font-extrabold flex items-center justify-center shrink-0">
+                ${item.rank}
+              </span>
+              <span class="font-extrabold text-slate-900 dark:text-white">${item.code}</span>
+              <span class="text-[11px] text-slate-400 truncate">${item.name}</span>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="font-mono font-extrabold text-rose-600 dark:text-rose-400">${item.score}</span>
+              <span class="text-[10px] text-slate-400 ml-1 hidden xl:inline">· ${item.status}</span>
+            </div>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-200/70 dark:bg-slate-800 overflow-hidden flex justify-end">
+            <div class="h-full rounded-full bg-gradient-to-l from-rose-600 to-rose-400" style="width: ${item.pct}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 2. RENDER MIDDLE SECTION: 3 PRIORITY CARDS WITH TIMELINE & FULL METRICS
+    function renderPriorityCards() {
+      const grid = document.getElementById('priorityCardsGrid');
+      const keys = ['USD/JPY', 'CAD/JPY', 'NZD/JPY'];
+
+      grid.innerHTML = keys.map(key => {
+        const d = PAIRS_DATA[key];
+        const isSelected = key === selectedPair;
+        const isValid = d.statusType === 'valid';
+        const isSimpel = viewMode === 'Simpel';
+
+        return `
+          <article onclick="selectPair('${key}')" class="bento-card cursor-pointer flex flex-col justify-between overflow-hidden ${
+            isSelected
+              ? 'ring-2 ring-emerald-500 border-emerald-500/50'
+              : 'hover:border-slate-300 dark:hover:border-slate-700'
+          }">
+            <!-- Top Indicator Strip -->
+            <div class="h-1.5 ${isValid ? 'bg-emerald-500' : isSelected ? 'bg-emerald-400' : 'bg-slate-200 dark:bg-slate-800'}"></div>
+
+            <div class="p-5 sm:p-6 space-y-5 flex-1 flex flex-col justify-between">
+              <div class="space-y-5">
+                <!-- Card Header: Priority + Status + Live Price -->
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wide ${
+                      isSelected
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                    }">
+                      PRIORITAS #${d.rank}
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
+                      POTENSI ${d.direction} (Naik)
+                    </span>
+                  </div>
+
+                  <div class="flex items-baseline justify-between gap-3">
+                    <div>
+                      <h3 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">${d.pair}</h3>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${d.subtitle}</p>
+                    </div>
+                    <div class="text-right tabular-nums">
+                      <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">HARGA LIVE</span>
+                      <span class="font-mono text-xl font-extrabold text-slate-900 dark:text-white">${d.livePrice}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vertical Timeline Step Connector (1. Awal Mulai Jalan -> 2. Pantulan Lanjut) -->
+                <div class="bento-subpanel p-4 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Arah Kekuatan (${d.base} vs ${d.quote})</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400 border border-slate-200/70 dark:border-slate-700/70">
+                      PANTULAN LANJUT
+                    </span>
+                  </div>
+
+                  <div class="relative pl-5 space-y-3 tabular-nums">
+                    <!-- Vertical Connector Line -->
+                    <div class="absolute left-[6px] top-2 bottom-2 w-0.5 bg-gradient-to-b from-slate-400 to-emerald-500"></div>
+
+                    <!-- Step 1 -->
+                    <div class="relative flex items-baseline justify-between gap-2">
+                      <span class="absolute -left-5 top-1.5 w-3 h-3 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-100 dark:ring-[#18202E]"></span>
+                      <div>
+                        <span class="block text-[11px] text-slate-500 dark:text-slate-400">1. Awal Mulai Jalan</span>
+                        <span class="font-mono text-sm font-extrabold text-slate-900 dark:text-white">${d.startTime}</span>
+                      </div>
+                      <span class="text-[11px] text-slate-400">${d.startAgo}</span>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative flex items-baseline justify-between gap-2">
+                      <span class="absolute -left-5 top-1.5 w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-slate-100 dark:ring-[#18202E]"></span>
+                      <div>
+                        <span class="block text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">2. Pantulan Lanjut</span>
+                        <span class="font-mono text-sm font-extrabold text-slate-900 dark:text-white">${d.retestTime}</span>
+                      </div>
+                      <span class="text-[11px] text-slate-400 text-right">${d.retestAgo}</span>
+                    </div>
+                  </div>
+
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200/70 dark:border-slate-700/60">
+                    ${d.retestNote}
+                  </p>
+                </div>
+
+                <!-- Timeframe Breakdown (Collapsed when 'Simpel', Expanded when 'Detail') -->
+                <div class="${isSimpel ? 'hidden' : 'space-y-2'}">
+                  <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                    <span>Gaya · Jam Cross &amp; Retest</span>
+                    <span>Pola &amp; Ekspansi</span>
+                  </div>
+
+                  <div class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                    ${d.timeframes.map(tf => {
+                      const isActiveStyle = tf.name.toLowerCase() === selectedStyle.toLowerCase();
+                      return `
+                        <div class="py-2.5 flex items-start justify-between gap-2 rounded-lg ${isActiveStyle ? 'bg-emerald-500/[0.08] px-2.5 -mx-2.5' : ''}">
+                          <div class="space-y-0.5">
+                            <div class="flex items-center gap-1.5">
+                              <span class="text-xs font-extrabold text-slate-900 dark:text-white">${tf.name}</span>
+                              <span class="text-[11px] text-slate-400">(${tf.tf})</span>
+                              <span class="px-1.5 py-0.2 rounded bg-emerald-500/15 text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400">${d.direction}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                              Cross: <strong class="font-mono text-slate-700 dark:text-slate-300">${tf.cross}</strong>
+                            </div>
+                            ${tf.retest ? `
+                              <div class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                                Retest &amp; Jauh Lagi: <strong class="font-mono text-slate-700 dark:text-slate-300">${tf.retest}</strong>
+                              </div>
+                            ` : ''}
+                          </div>
+
+                          <div class="text-right shrink-0 tabular-nums">
+                            <span class="block font-mono text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${tf.pct}</span>
+                            <span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[9.5px] font-extrabold text-slate-600 dark:text-slate-300">
+                              ${tf.tag}
+                            </span>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- VWAP Fair Price & RVOL Block -->
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Harga Wajar &amp; Keramaian</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
+                      SIAP ENTRY - PASAR RAMAI
+                    </span>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3 tabular-nums">
+                    <div>
+                      <span class="block text-[11px] text-slate-400">Garis Harga Wajar</span>
+                      <span class="font-mono text-sm font-extrabold text-slate-900 dark:text-white">${d.fairPrice}</span>
+                      <span class="block text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">${d.fairDiff}</span>
+                    </div>
+                    <div>
+                      <span class="block text-[11px] text-slate-400">Keramaian Pasar</span>
+                      <span class="font-mono text-sm font-extrabold text-slate-900 dark:text-white">${d.rvol}</span>
+                      <span class="block text-[11px] text-slate-400 mt-0.5">${d.rvolPeak}</span>
+                    </div>
+                  </div>
+
+                  <!-- Status Pill (VALID RUNNING vs RAWAN MANIPULASI) -->
+                  <div class="rounded-xl p-3 flex items-start gap-2.5 ${
+                    isValid
+                      ? 'bg-emerald-500/10 border border-emerald-500/20'
+                      : 'bg-rose-500/10 border border-rose-500/20'
+                  }">
+                    <span class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${
+                      isValid
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-rose-500/20 text-rose-700 dark:text-rose-400'
+                    }">
+                      ${d.statusBadge}
+                    </span>
+                    <span class="text-[11px] leading-snug text-slate-600 dark:text-slate-300">
+                      ${d.statusDesc}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Footer Metrics: Beda Kekuatan, Kompak Semua Waktu, Daya Tahan Tren -->
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2 tabular-nums">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-slate-500 dark:text-slate-400">Beda Kekuatan (Scalping + Intraday + Swing)</span>
+                    <span class="font-mono font-extrabold text-slate-900 dark:text-white">${d.strengthDiff}</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-slate-500 dark:text-slate-400">Kompak Semua Waktu</span>
+                    <span class="font-extrabold text-slate-900 dark:text-white">${d.tfAlignment}</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-slate-200/70 dark:bg-slate-800 overflow-hidden">
+                    <div class="h-full rounded-full bg-emerald-500" style="width: ${d.tfPct}%"></div>
+                  </div>
+
+                  <div class="pt-2 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Daya Tahan Tren</span>
+                    <span class="text-xs font-extrabold ${isValid ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+                      ${d.trendEndurance}
+                    </span>
+                  </div>
+                  <p class="text-[11px] text-slate-400">${d.trendNote}</p>
+                </div>
+              </div>
+
+              <!-- Bottom Interactive Button -->
+              <button onclick="event.stopPropagation(); focusPairAndScroll('${key}')" class="w-full h-10 rounded-xl text-xs font-extrabold transition-all active:scale-[0.99] ${
+                isSelected
+                  ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20'
+                  : 'bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200'
+              }">
+                ${isSelected ? 'Ditampilkan di Chart' : `Cek Chart ${d.pair}`}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 3. RENDER BOTTOM DUAL-PANE WORKSPACE
+    function renderWorkspace() {
+      const d = PAIRS_DATA[selectedPair];
+      const isValid = d.statusType === 'valid';
+
+      document.getElementById('wsBaseQuoteLabel').textContent = `${d.base} vs ${d.quote}`;
+      document.getElementById('wsPairTitle').textContent = d.pair;
+      document.getElementById('wsCrossSubtitle').textContent = d.crossSubHeader;
+
+      // Pair Switcher Pills
+      document.getElementById('workspacePairPills').innerHTML = ['USD/JPY', 'CAD/JPY', 'NZD/JPY'].map(k => {
+        const item = PAIRS_DATA[k];
+        const active = k === selectedPair;
+        return `
+          <button onclick="selectPair('${k}')" class="h-9 px-3.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
+            active
+              ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20'
+              : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+          }">
+            <span>#${item.rank} ${item.pair}</span>
+            <span class="px-1.5 py-0.2 rounded text-[10px] font-extrabold ${
+              active ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+            }">${item.direction}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Active Recommendation Summary Card
+      document.getElementById('activeRecommendationCard').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold tracking-wide">
+            ▲ REKOMENDASI ${d.direction} · KEKUATAN MATA UANG
+          </span>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
+            SIAP ENTRY - PASAR RAMAI
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-baseline gap-2.5 tabular-nums">
+          <span class="text-xl font-extrabold text-slate-900 dark:text-white">${d.pair}</span>
+          <span class="font-mono text-base font-bold text-emerald-600 dark:text-emerald-400">@ ${d.livePrice}</span>
+          <span class="text-xs text-slate-400">· ${d.subtitle}</span>
+        </div>
+
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          <strong class="text-slate-900 dark:text-white">Batas Batal (Cut Loss):</strong> ${d.cutLossRule}
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-100 dark:border-slate-800 tabular-nums">
+          <div class="bento-subpanel p-3">
+            <span class="block text-[10px] uppercase tracking-wider text-slate-400">Sinyal Mulai Jalan</span>
+            <span class="text-xs font-extrabold text-slate-900 dark:text-white mt-0.5 block">${d.retestSummary}</span>
+          </div>
+          <div class="bento-subpanel p-3">
+            <span class="block text-[10px] uppercase tracking-wider text-slate-400">Harga Wajar &amp; Ramai</span>
+            <span class="text-xs font-extrabold text-slate-900 dark:text-white mt-0.5 block">${d.fairSummary}</span>
+          </div>
+          <div class="bento-subpanel p-3">
+            <span class="block text-[10px] uppercase tracking-wider text-slate-400 mb-1">Waktu Searah (${d.direction})</span>
+            <div class="flex flex-wrap gap-1">
+              ${d.timeBadges.map(tb => `
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                  ${tb}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${
+            isValid ? 'bg-emerald-600 text-white' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400'
+          }">
+            ${d.statusBadge}
+          </span>
+          <span class="text-[11px] text-slate-400">${d.statusDesc}</span>
+        </div>
+      `;
+
+      renderIndicatorSvg(d);
+      renderVwapSvg(d);
+      renderHistoryTable(d);
+      renderTradingViewWidget(d);
+    }
+
+    // SVG CHART 1: INDICATOR CROSS & RETEST
+    function renderIndicatorSvg(d) {
+      document.getElementById('chart1BaseLabel').textContent = `${d.base} (${d.baseScore})`;
+      document.getElementById('chart1QuoteLabel').textContent = `${d.quote} (${d.quoteScore})`;
+      document.getElementById('chart1SummaryLine').innerHTML =
+        `1. Cross BUY: <strong class="text-slate-700 dark:text-slate-200">${d.startTime}</strong> · 2. Retest &amp; Jauh Lagi: <strong class="text-slate-700 dark:text-slate-200">${d.retestTime}</strong> · Histori Searah BUY: <strong class="text-slate-700 dark:text-slate-200">4 Cross, 18 Retest</strong>`;
+
+      const svg = document.getElementById('indicatorSvg');
+      const W = 640, H = 250;
+      const padL = 42, padR = 20, padT = 28, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const pts = d.strengthSeries;
+      const allV = pts.flatMap(p => [p.b, p.q]);
+      const minV = Math.min(...allV, -60);
+      const maxV = Math.max(...allV, 32);
+
+      const getX = i => padL + (i / (pts.length - 1)) * plotW;
+      const getY = v => padT + ((maxV - v) / (maxV - minV)) * plotH;
+
+      const bLine = pts.map((p, i) => `${getX(i)},${getY(p.b)}`).join(' ');
+      const qLine = pts.map((p, i) => `${getX(i)},${getY(p.q)}`).join(' ');
+      const poly = [
+        ...pts.map((p, i) => `${getX(i)},${getY(p.b)}`),
+        ...pts.slice().reverse().map((p, i) => `${getX(pts.length - 1 - i)},${getY(p.q)}`)
+      ].join(' ');
+      const zeroY = getY(0);
+
+      let html = `
+        <defs>
+          <linearGradient id="bentoSpreadGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#10B981" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.06" />
+          </linearGradient>
+        </defs>
+        <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="#64748B" stroke-opacity="0.35" stroke-dasharray="4 4" />
+        <text x="8" y="${padT + 8}" fill="#64748B" font-size="10" font-family="JetBrains Mono">+${Math.round(maxV)}</text>
+        <text x="8" y="${zeroY + 4}" fill="#64748B" font-size="10" font-family="JetBrains Mono">0.0</text>
+        <text x="8" y="${H - padB}" fill="#64748B" font-size="10" font-family="JetBrains Mono">${Math.round(minV)}</text>
+        <polygon points="${poly}" fill="url(#bentoSpreadGrad)" />
+        <polyline fill="none" stroke="#0EA5E9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" points="${qLine}" />
+        <polyline fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${bLine}" />
+      `;
+
+      pts.forEach((p, i) => {
+        const cx = getX(i);
+        const cyB = getY(p.b);
+        const cyQ = getY(p.q);
+
+        if (p.event) {
+          const isCross = p.event.includes('CROSS');
+          const color = isCross ? '#10B981' : '#F59E0B';
+          html += `
+            <line x1="${cx}" y1="${padT}" x2="${cx}" y2="${H - padB}" stroke="${color}" stroke-width="1.5" stroke-dasharray="3 3" />
+            <circle cx="${cx}" cy="${cyB}" r="4" fill="${color}" stroke="#0B0E14" stroke-width="1.5" />
+            <text x="${isCross ? cx + 6 : Math.min(cx, W - 150)}" y="${isCross ? cyB - 8 : padT - 8}" text-anchor="${isCross ? 'start' : 'middle'}" fill="${color}" font-size="9.5" font-weight="800" font-family="Plus Jakarta Sans">${p.event}</text>
+          `;
+        }
+
+        if (p.entry) {
+          const midY = (cyB + cyQ) / 2;
+          html += `
+            <rect x="${cx - 88}" y="${midY - 11}" width="80" height="20" rx="5" fill="#10B981" />
+            <text x="${cx - 48}" y="${midY + 3}" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" font-family="Plus Jakarta Sans">${p.entry}</text>
+          `;
+        }
+
+        if (i % 2 === 0 || i === pts.length - 1) {
+          html += `<text x="${cx}" y="${H - 8}" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="JetBrains Mono">${p.t}</text>`;
+        }
+
+        const colW = plotW / pts.length;
+        html += `
+          <rect x="${cx - colW / 2}" y="${padT}" width="${colW}" height="${plotH}" fill="transparent" class="cursor-crosshair"
+            onmousemove="showChartTip(evt, 'indicatorTooltip', '${p.t} WIB', '${d.base}: ${p.b > 0 ? '+' : ''}${p.b.toFixed(2)}', '${d.quote}: ${p.q.toFixed(2)}')"
+            onmouseleave="hideChartTip('indicatorTooltip')" />
+        `;
+      });
+
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.innerHTML = html;
+    }
+
+    // SVG CHART 2: VWAP & RVOL
+    function renderVwapSvg(d) {
+      document.getElementById('chart2SpotLabel').textContent = `Harga Spot (${d.spotNow})`;
+      document.getElementById('chart2VwapLabel').textContent = `Harga Wajar (VWAP) (${d.fairPrice})`;
+      document.getElementById('chart2MetaLine').innerHTML =
+        `Jarak Harga Wajar: <strong class="text-emerald-500">${d.fairDiff.split(' ')[0]}</strong> · Keramaian: <strong class="text-slate-700 dark:text-slate-200">${d.rvol}</strong> (${d.rvolPeak}) · Histori Entry (BUY): <strong class="text-slate-700 dark:text-slate-200">0x</strong>`;
+
+      const svg = document.getElementById('vwapSvg');
+      const W = 640, H = 240;
+      const padL = 48, padR = 20, padT = 26, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const pts = d.spotSeries;
+      const prices = pts.flatMap(p => [p.s, p.v]);
+      const minP = Math.min(...prices) * 0.9993;
+      const maxP = Math.max(...prices) * 1.0005;
+
+      const getX = i => padL + (i / (pts.length - 1)) * plotW;
+      const getY = v => padT + ((maxP - v) / (maxP - minP)) * (plotH - 34);
+
+      const spotLine = pts.map((p, i) => `${getX(i)},${getY(p.s)}`).join(' ');
+      const vwapLine = pts.map((p, i) => `${getX(i)},${getY(p.v)}`).join(' ');
+
+      let html = `
+        <text x="8" y="${padT + 8}" fill="#64748B" font-size="9.5" font-family="JetBrains Mono">${maxP.toFixed(3)}</text>
+        <text x="8" y="${H - padB - 34}" fill="#64748B" font-size="9.5" font-family="JetBrains Mono">${minP.toFixed(3)}</text>
+        <text x="8" y="${H - padB - 6}" fill="#64748B" font-size="9" font-family="JetBrains Mono">RVOL</text>
+        <polyline fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 4" points="${vwapLine}" />
+        <polyline fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${spotLine}" />
+      `;
+
+      pts.forEach((p, i) => {
+        const cx = getX(i);
+        const cyS = getY(p.s);
+        const cyV = getY(p.v);
+        const barH = Math.min(p.rvol * 12, 30);
+        const barColor = p.rvol >= 1.15 ? '#10B981' : '#475569';
+
+        html += `
+          <rect x="${cx - 7}" y="${H - padB - barH}" width="14" height="${barH}" rx="2.5" fill="${barColor}" opacity="0.85" />
+          <circle cx="${cx}" cy="${cyV}" r="2.8" fill="#F59E0B" />
+          <circle cx="${cx}" cy="${cyS}" r="3.8" fill="#10B981" stroke="#0B0E14" stroke-width="1.4" />
+        `;
+
+        if (i % 2 === 0 || i === pts.length - 1) {
+          html += `<text x="${cx}" y="${H - 8}" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="JetBrains Mono">${p.t}</text>`;
+        }
+
+        if (p.entry) {
+          const isBuy = p.entry.startsWith('BUY');
+          const boxW = isBuy ? 86 : 126;
+          html += `
+            <rect x="${cx - boxW - 5}" y="${Math.max(cyS - 20, 6)}" width="${boxW}" height="18" rx="4" fill="${isBuy ? '#10B981' : '#D97706'}" />
+            <text x="${cx - boxW / 2 - 5}" y="${Math.max(cyS - 8, 18)}" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800" font-family="JetBrains Mono">${p.entry}</text>
+          `;
+        }
+
+        const colW = plotW / pts.length;
+        html += `
+          <rect x="${cx - colW / 2}" y="${padT}" width="${colW}" height="${plotH}" fill="transparent" class="cursor-crosshair"
+            onmousemove="showChartTip(evt, 'vwapTooltip', '${p.t} WIB', 'Spot: ${p.s} · VWAP: ${p.v}', 'RVOL: ${p.rvol}x ${p.rvol >= 1.15 ? '(Ramai)' : '(Sepi)'}')"
+            onmouseleave="hideChartTip('vwapTooltip')" />
+        `;
+      });
+
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.innerHTML = html;
+    }
+
+    function showChartTip(evt, tipId, title, l1, l2) {
+      const tip = document.getElementById(tipId);
+      const rect = evt.target.ownerSVGElement.getBoundingClientRect();
+      const x = Math.min(Math.max(evt.clientX - rect.left + 10, 10), rect.width - 190);
+      const y = Math.max(evt.clientY - rect.top - 10, 10);
+      tip.style.left = `${x}px`;
+      tip.style.top = `${y}px`;
+      tip.innerHTML = `
+        <div class="font-extrabold text-slate-900 dark:text-white mb-0.5">${title}</div>
+        <div class="text-emerald-500 font-bold">${l1}</div>
+        <div class="text-slate-500 dark:text-slate-400">${l2}</div>
+      `;
+      tip.classList.remove('hidden');
+    }
+
+    function hideChartTip(tipId) {
+      document.getElementById(tipId).classList.add('hidden');
+    }
+
+    // LIVE TRADINGVIEW WIDGET
+    function renderTradingViewWidget(d) {
+      const container = document.getElementById('tradingview_widget_container');
+      if (!container) return;
+
+      document.getElementById('tvSymbolLabel').textContent = d.tvSymbol;
+      const isDark = document.documentElement.classList.contains('dark');
+      container.innerHTML = '';
+
+      const widgetDiv = document.createElement('div');
+      widgetDiv.className = 'tradingview-widget-container__widget';
+      widgetDiv.style.height = '100%';
+      widgetDiv.style.width = '100%';
+      container.appendChild(widgetDiv);
+
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+      script.async = true;
+      script.textContent = JSON.stringify({
+        autosize: true,
+        symbol: d.tvSymbol,
+        interval: tvInterval,
+        timezone: 'Asia/Jakarta',
+        theme: isDark ? 'dark' : 'light',
+        style: '1',
+        locale: 'id',
+        enable_publishing: false,
+        allow_symbol_change: true,
+        hide_top_toolbar: false,
+        hide_legend: false,
+        save_image: false,
+        calendar: false,
+        support_host: 'https://www.tradingview.com'
+      });
+
+      container.appendChild(script);
+    }
+
+    // RIWAYAT / SIGNAL HISTORY TABLE
+    function renderHistoryTable(d) {
+      document.getElementById('histPairTitle').textContent = d.pair;
+      const tbody = document.getElementById('historyTableBody');
+
+      const filtered = d.history.filter(row => {
+        if (historyFilter === 'all') return true;
+        if (historyFilter === 'aplus') return row.type === 'aplus';
+        if (historyFilter === 'indikator') return true;
+        if (historyFilter === 'vwap') return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-8 text-center text-slate-400">
+              Belum ada histori entry murni VWAP (0). Pilih <strong>Semua (22)</strong> atau <strong>A+ Terbaik (7)</strong>.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(row => `
+        <tr onclick="highlightSignalRow('${row.time}', '${row.price}')" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 cursor-pointer transition-colors">
+          <td class="py-3 px-4 whitespace-nowrap tabular-nums">
+            <div class="font-bold text-slate-900 dark:text-white">${row.time}</div>
+            <div class="text-[11px] text-slate-400">${row.ago}</div>
+          </td>
+          <td class="py-3 px-3 whitespace-nowrap">
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-extrabold">▲ ${row.dir}</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${
+                row.quality === 'A+ TERBAIK'
+                  ? 'bg-slate-900 dark:bg-slate-700 text-white'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+              }">${row.quality}</span>
+              ${row.isNew ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-500 text-[10px] font-bold">Terbaru</span>' : ''}
+            </div>
+          </td>
+          <td class="py-3 px-3 whitespace-nowrap">
+            <div class="font-bold text-slate-800 dark:text-slate-200">${row.trigger}</div>
+            <div class="text-[11px] text-slate-400">${row.triggerSub}</div>
+          </td>
+          <td class="py-3 px-3 whitespace-nowrap tabular-nums">
+            <div class="font-mono font-bold text-slate-900 dark:text-white">${row.price}</div>
+            <div class="text-[11px] text-slate-400">${row.priceSub}</div>
+          </td>
+          <td class="py-3 px-4 text-right whitespace-nowrap tabular-nums">
+            <div class="font-mono font-extrabold text-emerald-600 dark:text-emerald-400">${row.result}</div>
+            <div class="text-[11px] text-slate-400">${row.resultSub}</div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function highlightSignalRow(time, price) {
+      document.getElementById('indicatorSvg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Menyorot titik entry ${selectedPair} (${time} ${price}) pada grafik indikator.`);
+    }
+
+    // EVENT HANDLERS & CONTROLS
+    function selectPair(pairKey) {
+      selectedPair = pairKey;
+      renderPriorityCards();
+      renderWorkspace();
+    }
+
+    function focusPairAndScroll(pairKey) {
+      selectPair(pairKey);
+      document.getElementById('dualPaneWorkspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setTvInterval(tf) {
+      tvInterval = tf;
+      document.querySelectorAll('.tv-tf-btn').forEach(btn => {
+        const match = btn.getAttribute('data-tf') === tf;
+        btn.className = match
+          ? 'tv-tf-btn px-2.5 py-1 rounded-md text-[11px] font-bold bg-white dark:bg-emerald-600 text-slate-900 dark:text-white shadow-2xs transition-all'
+          : 'tv-tf-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-500 dark:text-slate-400 transition-all';
+      });
+      renderTradingViewWidget(PAIRS_DATA[selectedPair]);
+    }
+
+    function setRangeMode(rangeKey) {
+      document.querySelectorAll('.range-btn').forEach(btn => {
+        const match = btn.getAttribute('data-range') === rangeKey;
+        btn.className = match
+          ? 'range-btn px-2.5 py-1 rounded-md text-[11px] font-bold bg-white dark:bg-emerald-600 text-slate-900 dark:text-white shadow-2xs transition-all'
+          : 'range-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-500 dark:text-slate-400 transition-all';
+      });
+      showToast(rangeKey === '2hari' ? 'Menampilkan rentang 2 Hari terakhir.' : 'Menampilkan rentang Hari Ini.');
+    }
+
+    function setHistoryBiasTab(tab) {
+      document.querySelectorAll('.bias-tab-btn').forEach(btn => {
+        const match = btn.getAttribute('data-biastab') === tab;
+        btn.className = match
+          ? 'bias-tab-btn px-2.5 py-1 rounded-md text-[11px] font-bold bg-white dark:bg-emerald-600 text-slate-900 dark:text-white shadow-2xs transition-all'
+          : 'bias-tab-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-500 dark:text-slate-400 transition-all';
+      });
+      document.getElementById('histBiasModeText').textContent = tab === 'flip' ? 'Riwayat Flip Bias' : 'Bias BUY';
+    }
+
+    function setHistoryFilter(filterKey) {
+      historyFilter = filterKey;
+      document.querySelectorAll('.hfilter-btn').forEach(btn => {
+        const match = btn.getAttribute('data-hfilter') === filterKey;
+        btn.className = match
+          ? 'hfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 dark:bg-emerald-600 text-white transition-all'
+          : 'hfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all';
+      });
+      renderHistoryTable(PAIRS_DATA[selectedPair]);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    // Trading Style Selector
+    document.querySelectorAll('.style-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedStyle = btn.getAttribute('data-style');
+        document.querySelectorAll('.style-toggle').forEach(b => {
+          const match = b.getAttribute('data-style') === selectedStyle;
+          b.className = match
+            ? 'style-toggle px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-emerald-600/20 text-emerald-700 dark:text-emerald-400 shadow-2xs transition-all'
+            : 'style-toggle px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+        });
+        renderPriorityCards();
+      });
+    });
+
+    // Simpel vs Detail Toggle
+    document.querySelectorAll('.view-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        viewMode = btn.getAttribute('data-view');
+        document.querySelectorAll('.view-toggle').forEach(b => {
+          const match = b.getAttribute('data-view') === viewMode;
+          b.className = match
+            ? 'view-toggle px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs transition-all'
+            : 'view-toggle px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+        });
+        renderPriorityCards();
+      });
+    });
+
+    // Dark / Light Theme Toggle
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('sunIcon').classList.toggle('hidden', !isDark);
+      document.getElementById('moonIcon').classList.toggle('hidden', isDark);
+      renderTradingViewWidget(PAIRS_DATA[selectedPair]);
+    });
+
+    // Refresh Button
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      const icon = document.getElementById('refreshIcon');
+      icon.style.transform = 'rotate(360deg)';
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('updateTimestamp').textContent = `Update: ${hh}.${mm} WIB`;
+      showToast('Data Currency Strength, Sinyal Entry, & VWAP diperbarui.');
+      setTimeout(() => { icon.style.transform = 'rotate(0deg)'; }, 500);
+    });
+
+    // Help Modal
+    const helpModal = document.getElementById('helpModal');
+    ['helpModalBtn', 'helpModalBtnMobile'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', () => {
+          helpModal.classList.remove('hidden');
+          helpModal.classList.add('flex');
+        });
+      }
+    });
+    ['closeHelpBtn', 'confirmHelpBtn'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => {
+        helpModal.classList.add('hidden');
+        helpModal.classList.remove('flex');
+      });
+    });
+
+    // BOOTSTRAP
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSpectrum();
+      renderPriorityCards();
+      renderWorkspace();
+    });
+  </script>
+</body>
+</html>

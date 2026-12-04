@@ -5,7 +5,9 @@ interface TradingViewChartProps {
   category?: string;
   isDark?: boolean;
   activeHorizons?: Set<string>;
+  intervalOverride?: string;
   height?: number | string;
+  seamless?: boolean;
 }
 
 export function getTradingViewSymbol(pair: string, category?: string): string {
@@ -73,24 +75,27 @@ export const TradingViewChart: React.FC<TradingViewChartProps> = ({
   category,
   isDark = false,
   activeHorizons,
+  intervalOverride,
   height = 480,
+  seamless = false,
 }) => {
   const symbol = useMemo(() => getTradingViewSymbol(pair, category), [pair, category]);
 
-  // Determine interval according to active horizon
+  // Determine interval: explicit override or derived from active horizons
   const interval = useMemo(() => {
-    if (!activeHorizons || activeHorizons.size === 0) return '60';
-    if (activeHorizons.has('scalp') && !activeHorizons.has('intra') && !activeHorizons.has('swing')) {
+    if (intervalOverride) return intervalOverride;
+    if (!activeHorizons || activeHorizons.size === 0) return '5';
+    if (activeHorizons.has('scalp')) {
       return '5';
+    }
+    if (activeHorizons.has('intra') && !activeHorizons.has('scalp') && !activeHorizons.has('swing')) {
+      return '60';
     }
     if (activeHorizons.has('swing') && !activeHorizons.has('scalp') && !activeHorizons.has('intra')) {
       return '240';
     }
-    if (activeHorizons.has('intra')) {
-      return '60';
-    }
-    return '15';
-  }, [activeHorizons]);
+    return '5';
+  }, [activeHorizons, intervalOverride]);
 
   const embedUrl = useMemo(() => {
     const params = new URLSearchParams({
@@ -100,7 +105,7 @@ export const TradingViewChart: React.FC<TradingViewChartProps> = ({
       hidesidetoolbar: '0',
       symboledit: '1',
       saveimage: '1',
-      toolbarbg: isDark ? '1b2820' : 'f1f3f6',
+      toolbarbg: isDark ? '121721' : 'f8fafc',
       studies: JSON.stringify([]),
       theme: isDark ? 'dark' : 'light',
       style: '1',
@@ -120,26 +125,20 @@ export const TradingViewChart: React.FC<TradingViewChartProps> = ({
 
   return (
     <div
-      className="tv-chart-wrapper"
+      className="tv-chart-wrapper w-full relative overflow-hidden"
       style={{
-        width: '100%',
-        height: typeof height === 'number' ? `${height}px` : height,
-        borderRadius: '12px',
-        overflow: 'hidden',
-        border: '1px solid var(--line)',
-        background: isDark ? '#141d18' : '#ffffff',
-        position: 'relative',
+        borderRadius: seamless ? '0px' : '12px',
+        border: seamless ? 'none' : '1px solid var(--border-subtle)',
+        background: isDark ? '#0B0E14' : '#ffffff',
       }}
     >
       <iframe
         key={`${symbol}-${interval}-${isDark ? 'dark' : 'light'}`}
         title={`TradingView Chart - ${pair}`}
         src={embedUrl}
+        className="tv-iframe block w-full border-0"
         style={{
-          width: '100%',
-          height: '100%',
-          border: 'none',
-          display: 'block',
+          height: typeof height === 'number' ? `${height}px` : height,
         }}
         allowFullScreen
       />
